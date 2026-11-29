@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta charset="UTF-8">
+
+<meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.32">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
 <title>nb_val – voipred</title>
 <style>
 code{white-space: pre-wrap;}
@@ -53,6 +57,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
@@ -75,7 +80,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-91d7da1476328ce26b10d97735d7b180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -101,7 +107,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -127,7 +138,9 @@ window.Quarto = {
   typesetMath
 };
 </script>
+
 </head>
+
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -293,7 +306,9 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">voipred</span>
@@ -305,7 +320,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link active" href="../vignettes/voipred.html" aria-current="page"> 
 <span class="menu-text">Tutorial</span></a>
   </li>  
@@ -314,19 +329,21 @@ window.Quarto = {
 <span class="menu-text">Reference</span></a>
   </li>  
 </ul>
-<ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item compact">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/amirfarahmand0/voipred_dev"> <i class="bi bi-github" role="img" aria-label="voipred on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-</div> <!-- /navcollapse -->
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -334,11 +351,15 @@ window.Quarto = {
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -352,15 +373,15 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/voipred.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction to voipred</span></a>
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -369,8 +390,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/c.voipred_nb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">c.voipred_nb</span></a>
@@ -467,7 +488,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../CITATION.html" class="sidebar-item-text sidebar-link">
@@ -475,32 +496,43 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-<li>
-<a href="#net-benefit-of-prediction-models-in-a-validation-sample" id="toc-net-benefit-of-prediction-models-in-a-validation-sample" class="nav-link active" data-scroll-target="#net-benefit-of-prediction-models-in-a-validation-sample">Net benefit of prediction models in a validation sample</a>
+  <li><a href="#net-benefit-of-prediction-models-in-a-validation-sample" id="toc-net-benefit-of-prediction-models-in-a-validation-sample" class="nav-link active" data-scroll-target="#net-benefit-of-prediction-models-in-a-validation-sample">Net benefit of prediction models in a validation sample</a>
   <ul>
-<li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">See Also</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  </ul></li>
   </ul>
-</li>
-  </ul></nav>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/nb_val.html">nb_val</a></li></ol></nav></header><section id="net-benefit-of-prediction-models-in-a-validation-sample" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="net-benefit-of-prediction-models-in-a-validation-sample">Net benefit of prediction models in a validation sample</h2>
-<section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/nb_val.html">nb_val</a></li></ol></nav></header>
+
+
+
+
+
+<section id="net-benefit-of-prediction-models-in-a-validation-sample" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="net-benefit-of-prediction-models-in-a-validation-sample">Net benefit of prediction models in a validation sample</h2>
+<section id="description" class="level3">
+<h3 class="anchored" data-anchor-id="description">Description</h3>
 <p>Computes the net benefit of using a model (treat if predicted risk is at or above the threshold), of treating everyone, and of treating no one, at each risk threshold, for a binary, survival or competing-risks outcome, for one model or several models validated on the same patients. This is the core quantity every other voipred validation metric (<span class="math inline">\(\Delta NB\)</span>, P(useful), P(best), EVPI, EVSI) is built on.</p>
-</section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
+</section>
+<section id="usage" class="level3">
+<h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">nb_val(
   data,
   predicted_risk = NULL,
@@ -518,7 +550,9 @@ window.Quarto = {
   n_sim = 1000
 )
 </code></pre>
-</section><section id="arguments" class="level3"><h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+</section>
+<section id="arguments" class="level3">
+<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -594,7 +628,7 @@ Competing-risks outcomes only: the event type of interest, one of the event leve
 <p>or your own censoring model fitted to the censoring times of <code>data</code>, e.g.&nbsp;<code>cipcw = coxph(Surv(time, status == 0) ~ age, data = val)</code>;</p>
 </li>
 <li>
-<p>or <code><a href="https://rdrr.io/pkg/voipred.dev/man/cipcw_control.html">cipcw_control()</a></code>, for more options: another truncation (<code>cipcw_control(~ age + nodes, min_prob = 0.05)</code>, or <code>min_prob = NULL</code> for none), given weights, <code>ties</code>, or your own predict and refit functions for your censoring model.</p>
+<p>or <code>cipcw_control()</code>, for more options: another truncation (<code>cipcw_control(~ age + nodes, min_prob = 0.05)</code>, or <code>min_prob = NULL</code> for none), given weights, <code>ties</code>, or your own predict and refit functions for your censoring model.</p>
 </li>
 </ul>
 </td>
@@ -612,7 +646,7 @@ Optional case weights, one non-negative number per row of <code>data</code> (wit
 <code id="prior">prior</code>
 </td>
 <td>
-The prior (see "Prior" and nb_priors). Default <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_improper()</a></code>: no prior information, the data only, which gives the usual net benefit. For a binary outcome, prior information can be added with <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_uniform()</a></code>, <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_jeffreys()</a></code>, your own Beta priors with <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_beta()</a></code>, or <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_informative.html">nb_informative()</a></code> (bayesDCA’s informative prior, whose sensitivity and specificity priors change with the threshold; for small effective sample sizes). Survival and competing-risks outcomes: only <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_improper()</a></code>.
+The prior (see "Prior" and nb_priors). Default <code>nb_improper()</code>: no prior information, the data only, which gives the usual net benefit. For a binary outcome, prior information can be added with <code>nb_uniform()</code>, <code>nb_jeffreys()</code>, your own Beta priors with <code>nb_beta()</code>, or <code>nb_informative()</code> (bayesDCA’s informative prior, whose sensitivity and specificity priors change with the threshold; for small effective sample sizes). Survival and competing-risks outcomes: only <code>nb_improper()</code>.
 </td>
 </tr>
 <tr>
@@ -620,7 +654,7 @@ The prior (see "Prior" and nb_priors). Default <code><a href="https://rdrr.io/pk
 <code id="predict_function">predict_function</code>
 </td>
 <td>
-Optional, for fitted models only: a <code style="white-space: pre;">function(model, newdata, horizon, cause)</code> that returns the predicted risks, used instead of the automatic routes (it always takes precedence). voipred calls it once with <code>newdata = data</code>; <code>horizon</code> and <code>cause</code> are those given to <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> (<code>NULL</code> when not used: <code>horizon</code> for a binary outcome, <code>cause</code> unless competing risks; <code>cause</code> is the event level’s label). It must return, in the row order of <code>newdata</code>, the probability of the event (binary), of the event by <code>horizon</code> (survival), or of <code>cause</code> by <code>horizon</code> (competing risks): either a vector, one column per outcome class (the event column is taken: <code>“1”</code> or <code>“.pred_1”</code>, otherwise the second of two), or a curve per patient, <code style="white-space: pre;">list(time = &lt;grid&gt;, surv = &lt;n x grid matrix&gt;)</code> or <code style="white-space: pre;">list(time = &lt;grid&gt;, cif = &lt;n x grid matrix&gt;)</code>, read at the last grid time <code style="white-space: pre;">&lt;= horizon</code>. A function that ignores some arguments can be written <code style="white-space: pre;">function(model, newdata, …)</code>. With several fitted models, one function is used for each of them; or give a list of functions named by the labels of the models they are for, e.g. <code>list(A = predict_a, B = predict_b)</code> (the other models use the automatic routes). If voipred has no way to predict from a fitted model and no function is given for it, <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> stops before predicting, naming the models.
+Optional, for fitted models only: a <code style="white-space: pre;">function(model, newdata, horizon, cause)</code> that returns the predicted risks, used instead of the automatic routes (it always takes precedence). voipred calls it once with <code>newdata = data</code>; <code>horizon</code> and <code>cause</code> are those given to <code>nb_val()</code> (<code>NULL</code> when not used: <code>horizon</code> for a binary outcome, <code>cause</code> unless competing risks; <code>cause</code> is the event level’s label). It must return, in the row order of <code>newdata</code>, the probability of the event (binary), of the event by <code>horizon</code> (survival), or of <code>cause</code> by <code>horizon</code> (competing risks): either a vector, one column per outcome class (the event column is taken: <code>“1”</code> or <code>“.pred_1”</code>, otherwise the second of two), or a curve per patient, <code style="white-space: pre;">list(time = &lt;grid&gt;, surv = &lt;n x grid matrix&gt;)</code> or <code style="white-space: pre;">list(time = &lt;grid&gt;, cif = &lt;n x grid matrix&gt;)</code>, read at the last grid time <code style="white-space: pre;">&lt;= horizon</code>. A function that ignores some arguments can be written <code style="white-space: pre;">function(model, newdata, …)</code>. With several fitted models, one function is used for each of them; or give a list of functions named by the labels of the models they are for, e.g. <code>list(A = predict_a, B = predict_b)</code> (the other models use the automatic routes). If voipred has no way to predict from a fitted model and no function is given for it, <code>nb_val()</code> stops before predicting, naming the models.
 </td>
 </tr>
 <tr>
@@ -644,7 +678,7 @@ Optional subgroups, for the framework of Wang et al.&nbsp;on subgroup utility he
 <code id="interval">interval</code>
 </td>
 <td>
-Optional credible intervals: their level, a number between 0 and 1, e.g.&nbsp;<code>0.95</code> for 95% intervals. Default <code>NULL</code>: none (and no draws, so <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> is fast). With a level, <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> draws the net benefit <code>n_sim</code> times and keeps, at each threshold, the <span class="math inline">\((1 - level)/2\)</span> and <span class="math inline">\((1 + level)/2\)</span> quantiles of the draws of <code>NB_model</code>, <code>NB_all</code> and <code>delta_NB</code> (equal-tailed intervals). The draws are those of the value-of-information functions: for a binary outcome, the posterior (with the prior, e.g.&nbsp;<code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_informative.html">nb_informative()</a></code>); for survival and competing-risks outcomes, and with case weights, the Bayesian bootstrap (with cIPCW, refitting the censoring model in every draw, which takes longer). <code>delta_NB</code> is computed within each draw, so its interval follows the correlation of the model and treat all on the same patients. <code><a href="https://rdrr.io/r/base/print.html">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> then show them, and <code>plot(bands = TRUE)</code> draws them as bands. The draws are random: call <code><a href="https://rdrr.io/r/base/Random.html">set.seed()</a></code> first to reproduce them. Credible intervals show the uncertainty of each net benefit on its own, which is not a good measure of the uncertainty that matters for choosing a strategy, so <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> and every method that shows them warn and recommend value-of-information analysis (<code><a href="https://rdrr.io/pkg/voipred.dev/man/evpi.html">evpi()</a></code>, with P(useful) and P(best)) instead.
+Optional credible intervals: their level, a number between 0 and 1, e.g.&nbsp;<code>0.95</code> for 95% intervals. Default <code>NULL</code>: none (and no draws, so <code>nb_val()</code> is fast). With a level, <code>nb_val()</code> draws the net benefit <code>n_sim</code> times and keeps, at each threshold, the <span class="math inline">\((1 - level)/2\)</span> and <span class="math inline">\((1 + level)/2\)</span> quantiles of the draws of <code>NB_model</code>, <code>NB_all</code> and <code>delta_NB</code> (equal-tailed intervals). The draws are those of the value-of-information functions: for a binary outcome, the posterior (with the prior, e.g.&nbsp;<code>nb_informative()</code>); for survival and competing-risks outcomes, and with case weights, the Bayesian bootstrap (with cIPCW, refitting the censoring model in every draw, which takes longer). <code>delta_NB</code> is computed within each draw, so its interval follows the correlation of the model and treat all on the same patients. <code>print()</code>, <code>summary()</code> and <code>as.data.frame()</code> then show them, and <code>plot(bands = TRUE)</code> draws them as bands. The draws are random: call <code>set.seed()</code> first to reproduce them. Overlapping credible intervals, or intervals including 0, are not appropriate criteria for rejecting a model: decisions should be guided by the expected net benefit regardless of uncertainty, and the value of further research to confirm a model’s or strategy’s superiority is informed by EVPI and EVSI (<code>evpi()</code>, <code>evsi()</code>). <code>nb_val()</code> and every method that shows the intervals give a warning saying so.
 </td>
 </tr>
 <tr>
@@ -655,39 +689,38 @@ Optional credible intervals: their level, a number between 0 and 1, e.g.&nbsp;<c
 Number of draws for <code>interval</code>. Default 1000.
 </td>
 </tr>
-</tbody></table></section><section id="details" class="level3"><h3 class="anchored" data-anchor-id="details">Details</h3>
+</tbody></table>
+</section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Details</h3>
 <p><strong>Net benefit.</strong> A patient is treated when the predicted risk <span class="math inline">\(\hat\pi\)</span> is at or above the threshold <span class="math inline">\(z\)</span>. With <span class="math inline">\(D\)</span> the event (<span class="math inline">\(D = 1\)</span>) or its absence (<span class="math inline">\(D = 0\)</span>), the net benefit of the model is</p>
 <p style="text-align: center;">
-</p>
-<p><span class="math inline">\(NB_{model}(z) = \rho \, Se(z) - (1 - \rho) \, \{1 - Sp(z)\} \, \frac{z}{1-z},\)</span></p>
+</p><p><span class="math inline">\(NB_{model}(z) = \rho \, Se(z) - (1 - \rho) \, \{1 - Sp(z)\} \, \frac{z}{1-z},\)</span></p>
 <p>with <span class="math inline">\(\rho = P(D = 1)\)</span> the prevalence, <span class="math inline">\(Se(z) = P(\hat\pi \ge z \mid D = 1)\)</span> the sensitivity and <span class="math inline">\(Sp(z) = P(\hat\pi &lt; z \mid D = 0)\)</span> the specificity: the share of patients who are treated and have the event, minus the share treated without it, weighted by the odds of the threshold. Treating everyone and treating no one give</p>
 <p style="text-align: center;">
-</p>
-<p><span class="math inline">\(NB_{all}(z) = \rho - (1 - \rho) \, \frac{z}{1-z}, \qquad NB_{none}(z) = 0.\)</span></p>
-<p><code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> estimates these quantities as follows.</p>
+</p><p><span class="math inline">\(NB_{all}(z) = \rho - (1 - \rho) \, \frac{z}{1-z}, \qquad NB_{none}(z) = 0.\)</span></p>
+<p><code>nb_val()</code> estimates these quantities as follows.</p>
 <p><strong>Binary outcome.</strong> <span class="math inline">\(D = Y\)</span>, the observed outcome. The estimates are the empirical proportions:</p>
 <p style="text-align: center;">
-</p>
-<p><span class="math inline">\(\widehat{NB}_{model}(z) = \frac{1}{n}\sum_i Y_i \, 1(\hat\pi_i \ge z) - \frac{z}{1-z}\,\frac{1}{n}\sum_i (1-Y_i) \, 1(\hat\pi_i \ge z),\)</span></p>
+</p><p><span class="math inline">\(\widehat{NB}_{model}(z) = \frac{1}{n}\sum_i Y_i \, 1(\hat\pi_i \ge z) - \frac{z}{1-z}\,\frac{1}{n}\sum_i (1-Y_i) \, 1(\hat\pi_i \ge z),\)</span></p>
 <p>where <span class="math inline">\(1(\hat\pi_i \ge z)\)</span> is 1 for the patients treated at threshold <span class="math inline">\(z\)</span> and 0 otherwise, and <span class="math inline">\(\hat\rho = \bar Y\)</span> in <span class="math inline">\(NB_{all}\)</span>.</p>
 <p><strong>Survival outcome</strong> (<code>Surv(time, status)</code>, with a <code>horizon</code> <span class="math inline">\(\tau\)</span>). The outcome is time-dependent: <span class="math inline">\(D = 1\)</span> is the event by the horizon, <span class="math inline">\(T \le \tau\)</span>, with <span class="math inline">\(T\)</span> the event time. The quantities above are then those at the horizon: <span class="math inline">\(\rho = P(T \le \tau)\)</span> is the risk of the event by the horizon, <span class="math inline">\(Se(z) = P(\hat\pi \ge z \mid T \le \tau)\)</span> the cumulative sensitivity and <span class="math inline">\(Sp(z) = P(\hat\pi &lt; z \mid T &gt; \tau)\)</span> the dynamic specificity. Because of censoring, <span class="math inline">\(D\)</span> is not observed for every patient, so these time-dependent quantities are estimated, in one of two ways:</p>
 <ul>
 <li>
 <p>Kaplan-Meier (default, <code>cipcw</code> not given). With <span class="math inline">\(\hat q\)</span> the share of patients treated at threshold <span class="math inline">\(z\)</span>, <span class="math inline">\(\hat F_+\)</span> the Kaplan-Meier risk of the event by the horizon among them, and <span class="math inline">\(\hat\rho\)</span> the Kaplan-Meier risk among all patients (Aalen-Johansen for competing risks), as in dcurves,</p>
 <p style="text-align: center;">
-</p>
-<p><span class="math inline">\(\widehat{NB}_{model}(z) = \hat q \hat F_+ - \hat q \, (1 - \hat F_+) \, \frac{z}{1-z},\)</span></p>
+</p><p><span class="math inline">\(\widehat{NB}_{model}(z) = \hat q \hat F_+ - \hat q \, (1 - \hat F_+) \, \frac{z}{1-z},\)</span></p>
 <p>which is the formula above rewritten: <span class="math inline">\(\rho \, Se = q F_+\)</span> is the share of patients treated who have the event, and <span class="math inline">\((1 - \rho)(1 - Sp) = q (1 - F_+)\)</span> the share treated without it. If none of the treated patients is followed up to the horizon, the net benefit at that threshold is <code>NA</code>, with a warning.</p>
 </li>
 <li>
-<p>cIPCW, when <code>cipcw</code> is given: conditional inverse probability of censoring weighting, which allows censoring to depend on covariates. With <span class="math inline">\(C_i\)</span> the censoring time of patient <span class="math inline">\(i\)</span>, <span class="math inline">\(\tilde T_i = \min(T_i, C_i)\)</span> the observed time, <span class="math inline">\(X_i\)</span> the covariates of the censoring model and <span class="math inline">\(\hat G(t \mid X)\)</span> the estimated probability of remaining uncensored up to time <span class="math inline">\(t\)</span> given <span class="math inline">\(X\)</span>, each patient gets a weight <span class="math inline">\(w_i = 1/\hat G(\tilde T_i- \mid X_i)\)</span> if an event is observed by the horizon (<span class="math inline">\(\tilde T_i \le \tau\)</span>), <span class="math inline">\(w_i = 1/\hat G(\tau \mid X_i)\)</span> if the patient is event-free at the horizon (<span class="math inline">\(\tilde T_i &gt; \tau\)</span>), and <span class="math inline">\(w_i = 0\)</span> if censored before the horizon. <span class="math inline">\(\hat\rho\)</span> is the weighted share of patients with the event by the horizon, and <span class="math inline">\(\widehat{Se}\)</span> and <span class="math inline">\(\widehat{Sp}\)</span> are the weighted proportions treated among those with and without it; they are plugged into the formula above. Usually <code>cipcw</code> is just the covariates of the censoring, e.g. <code>cipcw = ~ age + nodes</code>: voipred fits a Cox model of the censoring times of <code>data</code> on them and truncates the probabilities of remaining uncensored at 0.02 (weights at 50). See <code><a href="https://rdrr.io/pkg/voipred.dev/man/cipcw_control.html">cipcw_control()</a></code> for your own censoring model, given weights, or other truncation.</p>
+<p>cIPCW, when <code>cipcw</code> is given: conditional inverse probability of censoring weighting, which allows censoring to depend on covariates. With <span class="math inline">\(C_i\)</span> the censoring time of patient <span class="math inline">\(i\)</span>, <span class="math inline">\(\tilde T_i = \min(T_i, C_i)\)</span> the observed time, <span class="math inline">\(X_i\)</span> the covariates of the censoring model and <span class="math inline">\(\hat G(t \mid X)\)</span> the estimated probability of remaining uncensored up to time <span class="math inline">\(t\)</span> given <span class="math inline">\(X\)</span>, each patient gets a weight <span class="math inline">\(w_i = 1/\hat G(\tilde T_i- \mid X_i)\)</span> if an event is observed by the horizon (<span class="math inline">\(\tilde T_i \le \tau\)</span>), <span class="math inline">\(w_i = 1/\hat G(\tau \mid X_i)\)</span> if the patient is event-free at the horizon (<span class="math inline">\(\tilde T_i &gt; \tau\)</span>), and <span class="math inline">\(w_i = 0\)</span> if censored before the horizon. <span class="math inline">\(\hat\rho\)</span> is the weighted share of patients with the event by the horizon, and <span class="math inline">\(\widehat{Se}\)</span> and <span class="math inline">\(\widehat{Sp}\)</span> are the weighted proportions treated among those with and without it; they are plugged into the formula above. Usually <code>cipcw</code> is just the covariates of the censoring, e.g. <code>cipcw = ~ age + nodes</code>: voipred fits a Cox model of the censoring times of <code>data</code> on them and truncates the probabilities of remaining uncensored at 0.02 (weights at 50). See <code>cipcw_control()</code> for your own censoring model, given weights, or other truncation.</p>
 </li>
 </ul>
 <p><strong>Competing risks</strong> (<code>Surv(time, status)</code> with a factor status whose first level is censoring). The event is <code>cause</code> (default: the first event level) by the horizon; a patient with a competing event by the horizon counts as not having the event (<span class="math inline">\(D = 0\)</span>). The model must predict the cumulative incidence of that cause; for competing risks only true censoring is censoring.</p>
 <p>A predicted risk of exactly 0 is never treated, as in dcurves.</p>
-<p><strong>Prior.</strong> <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> works in a Bayesian framework, which the value-of-information functions (<code><a href="https://rdrr.io/pkg/voipred.dev/man/evpi.html">evpi()</a></code>, with P(useful) and P(best), and <code><a href="https://rdrr.io/pkg/voipred.dev/man/evsi.html">evsi()</a></code>) use to represent the uncertainty of the net benefit. By default it uses no prior information: with the improper prior <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_improper()</a></code> (Beta(0, 0)) only the data are used, and the net benefit is exactly the usual one, <span class="math inline">\(TP/n - FP/n \cdot z/(1-z)\)</span>. For a binary outcome, prior information can be added with another prior (<code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_uniform()</a></code>, <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_jeffreys()</a></code>, your own with <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_beta()</a></code>, or bayesDCA’s threshold-varying informative prior <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_informative.html">nb_informative()</a></code>; see nb_priors): the prevalence <span class="math inline">\(\pi\)</span> and, at each threshold, the sensitivity <span class="math inline">\(Se\)</span> and specificity <span class="math inline">\(Sp\)</span> of the model then have Beta priors, updated with the validation data (as in bayesDCA), and the net benefit columns are the posterior means, <span class="math inline">\(E[\pi] E[Se] - (1 - E[\pi])(1 - E[Sp]) z/(1-z)\)</span> and <span class="math inline">\(E[\pi] - (1 - E[\pi]) z/(1-z)\)</span>. Survival and competing-risks outcomes use only the improper prior: their net benefit is the usual Kaplan-Meier, Aalen-Johansen or cIPCW estimate.</p>
+<p><strong>Prior.</strong> <code>nb_val()</code> works in a Bayesian framework, which the value-of-information functions (<code>evpi()</code>, with P(useful) and P(best), and <code>evsi()</code>) use to represent the uncertainty of the net benefit. By default it uses no prior information: with the improper prior <code>nb_improper()</code> (Beta(0, 0)) only the data are used, and the net benefit is exactly the usual one, <span class="math inline">\(TP/n - FP/n \cdot z/(1-z)\)</span>. For a binary outcome, prior information can be added with another prior (<code>nb_uniform()</code>, <code>nb_jeffreys()</code>, your own with <code>nb_beta()</code>, or bayesDCA’s threshold-varying informative prior <code>nb_informative()</code>; see nb_priors): the prevalence <span class="math inline">\(\pi\)</span> and, at each threshold, the sensitivity <span class="math inline">\(Se\)</span> and specificity <span class="math inline">\(Sp\)</span> of the model then have Beta priors, updated with the validation data (as in bayesDCA), and the net benefit columns are the posterior means, <span class="math inline">\(E[\pi] E[Se] - (1 - E[\pi])(1 - E[Sp]) z/(1-z)\)</span> and <span class="math inline">\(E[\pi] - (1 - E[\pi]) z/(1-z)\)</span>. Survival and competing-risks outcomes use only the improper prior: their net benefit is the usual Kaplan-Meier, Aalen-Johansen or cIPCW estimate.</p>
 <p><strong>Predicted risks.</strong> Validation needs only the predicted risks of the patients in <code>data</code>: give them with <code>predicted_risk</code>, a numeric vector with one risk per row of <code>data</code>, e.g.&nbsp;<code>predicted_risk = val$p</code>. The name of the column of <code>data</code> that holds them works too: <code>predicted_risk = “p”</code> is the same as <code>predicted_risk = val$p</code> when <code>data = val</code>. The model object is not needed, and the risks can come from anywhere (an R model, published coefficients, other software). The outcome alone decides the type of analysis (binary, survival or competing risks).</p>
-<p><strong>Several models.</strong> To compare models, give them in one call as a list, each element one model: a vector of risks, the name of a column of <code>data</code>, or a fitted model, mixed freely, e.g. <code>predicted_risk = list(Full = fit1, Age = “p_age”, Old = val$p_old)</code>. All are predicted for the same patients (the rows of <code>data</code>), and every other argument (outcome, thresholds, horizon, cause, <code>cipcw</code>, prior, weights) applies to all of them. (<code><a href="https://rdrr.io/r/base/c.html">c()</a></code> cannot hold several models: it joins vectors into one and takes fitted models apart, so voipred asks for <code><a href="https://rdrr.io/r/base/list.html">list()</a></code>.) The result is the same as computing each model separately and combining the results with c(), and the value-of-information functions draw the models jointly, so their correlation on the same patients is kept. With cIPCW, one censoring model (and one set of censoring weights) is used for all the models. To compare a different set of models, call <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> with those models.</p>
+<p><strong>Several models.</strong> To compare models, give them in one call as a list, each element one model: a vector of risks, the name of a column of <code>data</code>, or a fitted model, mixed freely, e.g. <code>predicted_risk = list(Full = fit1, Age = “p_age”, Old = val$p_old)</code>. All are predicted for the same patients (the rows of <code>data</code>), and every other argument (outcome, thresholds, horizon, cause, <code>cipcw</code>, prior, weights) applies to all of them. (<code>c()</code> cannot hold several models: it joins vectors into one and takes fitted models apart, so voipred asks for <code>list()</code>.) The result is the same as computing each model separately and combining the results with c(), and the value-of-information functions draw the models jointly, so their correlation on the same patients is kept. With cIPCW, one censoring model (and one set of censoring weights) is used for all the models. To compare a different set of models, call <code>nb_val()</code> with those models.</p>
 <p><strong>Labels.</strong> Each model is labelled, in printed output and plots, by the first of:</p>
 <ol>
 <li>
@@ -706,24 +739,24 @@ Number of draws for <code>interval</code>. Default 1000.
 <p>otherwise <code>“Model”</code> (one model) or <code>“Model 1”</code>, <code>“Model 2”</code>, … (by position).</p>
 </li>
 </ol>
-<p>The labels must be different, and cannot be <code>“Treat All”</code> or <code>“Treat None”</code> (the default strategies); otherwise <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> stops and asks for names.</p>
-<p><strong>Subgroups.</strong> With <code>subgroup</code>, <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> also computes the net benefit of each model, treat all and treat none within each subgroup (Step 1 of the framework of Wang et al.), with the same estimator (with cIPCW, the censoring weights of the whole sample). When the incremental utility of a true positive relative to a false negative (<span class="math inline">\(a - c\)</span>, written <span class="math inline">\(k\)</span>) differs between subgroups, population-level net benefit can favour a strategy that population utility does not favour. summary() checks this: whether the subgroup-specific differences in net benefit against a comparator have the same sign (Step 2: if they do, differences in <span class="math inline">\(k\)</span> cannot change the population conclusion), the K-value for two subgroups (the critical ratio <span class="math inline">\(k_1/k_2\)</span> at which the conclusion changes) and, with <code>k</code> (e.g.&nbsp;the relative risk reductions of the treatment in each subgroup, for a prognostic model), whether population net benefit and population utility favour different strategies (Step 3; for more than two subgroups, <code>k</code> can be ranges). <code>plot(type = “subgroups”)</code> draws the subgroup differences in net benefit, and <code>plot(type = “region”)</code> the inconsistency region of Wang et al.&nbsp;at one threshold. <code><a href="https://rdrr.io/pkg/voipred.dev/man/k_value.html">k_value()</a></code> computes the K-value from published values. The result then has <code>subgroups</code> (the subgroups and their net benefit), and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> has a <code>subgroup</code> column (<code>“All”</code> for the whole sample). Credible intervals are not available with subgroups.</p>
+<p>The labels must be different, and cannot be <code>“Treat All”</code> or <code>“Treat None”</code> (the default strategies); otherwise <code>nb_val()</code> stops and asks for names.</p>
+<p><strong>Subgroups.</strong> With <code>subgroup</code>, <code>nb_val()</code> also computes the net benefit of each model, treat all and treat none within each subgroup (Step 1 of the framework of Wang et al.), with the same estimator (with cIPCW, the censoring weights of the whole sample). When the incremental utility of a true positive relative to a false negative (<span class="math inline">\(a - c\)</span>, written <span class="math inline">\(k\)</span>) differs between subgroups, population-level net benefit can favour a strategy that population utility does not favour. summary() checks this: whether the subgroup-specific differences in net benefit against a comparator have the same sign (Step 2: if they do, differences in <span class="math inline">\(k\)</span> cannot change the population conclusion), the K-value for two subgroups (the critical ratio <span class="math inline">\(k_1/k_2\)</span> at which the conclusion changes) and, with <code>k</code> (e.g.&nbsp;the relative risk reductions of the treatment in each subgroup, for a prognostic model), whether population net benefit and population utility favour different strategies (Step 3; for more than two subgroups, <code>k</code> can be ranges). <code>plot(type = “subgroups”)</code> draws the subgroup differences in net benefit, and <code>plot(type = “region”)</code> the inconsistency region of Wang et al.&nbsp;at one threshold. <code>k_value()</code> computes the K-value from published values. The result then has <code>subgroups</code>: the subgroups, their net benefit, and in <code style="white-space: pre;">$subgroups$results</code> a complete result for each subgroup, on which every method works (e.g.&nbsp;<code>summary(res$subgroups$results[[“male”]])</code>). <code>as.data.frame()</code> has a <code>subgroup</code> column (<code>“All”</code> for the whole sample). With <code>interval</code>, each subgroup also gets its credible intervals (in <code>as.data.frame()</code>). <code>evpi()</code> and <code>evsi()</code> of a result with subgroups also give EVPI and EVSI within each subgroup, to inform further validation in specific subgroups (e.g.&nbsp;whether a model’s benefit is as certain in a minority group as in the majority); within-subgroup EVPI and EVSI remain valid when population net benefit and population utility disagree. With cIPCW, the draws refit the censoring model on the whole sample, as for the subgroups’ estimates.</p>
 <p><strong>Predicting the risks from a model (optional).</strong> Instead of the risks, the fitted model can be given as <code>predicted_risk</code> (e.g. <code>nb_val(val, fit, “y”)</code>, or as an element of a list). voipred then predicts the risks of the patients in <code>data</code> from it, once, and every later step (the value-of-information functions, plots) reuses them: the probability of the event (binary), of the event by <code>horizon</code> (survival), or of <code>cause</code> by <code>horizon</code> (competing risks). There are two ways:</p>
 <ul>
 <li>
-<p><strong>By default</strong>, from the model alone. voipred keeps no list of models: it uses <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>type = “response”</code> or <code>type = “prob”</code>, or <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> (at <code>horizon</code>, and for <code>cause</code>), and its own prediction code only for models these get wrong. Checked in the tests against each package’s own predictions:</p>
+<p><strong>By default</strong>, from the model alone. voipred keeps no list of models: it uses <code>predict()</code> with <code>type = “response”</code> or <code>type = “prob”</code>, or <code>riskRegression::predictRisk()</code> (at <code>horizon</code>, and for <code>cause</code>), and its own prediction code only for models these get wrong. Checked in the tests against each package’s own predictions:</p>
 <ul>
 <li>
-<p>binary: <code>glm</code> (logit, probit, cloglog), <code>logistf</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code>, <code>earth</code>, <code>rpart</code>, <code><a href="https://rdrr.io/pkg/partykit/man/ctree.html">partykit::ctree</a></code>, <code>randomForest</code>, <code>ranger</code> (<code>probability = TRUE</code>), <code>gbm</code>, <code>xgboost</code>, <code>lightgbm</code>, <code>catboost</code>, <code>glmnet</code>, <code>cv.glmnet</code>, <code><a href="https://rdrr.io/pkg/e1071/man/svm.html">e1071::svm</a></code> (<code>probability = TRUE</code>), <code><a href="https://rdrr.io/pkg/e1071/man/naiveBayes.html">e1071::naiveBayes</a></code>, <code>naivebayes</code>, <code>nnet</code>, <code><a href="https://rdrr.io/pkg/MASS/man/lda.html">MASS::lda</a></code>, <code><a href="https://rdrr.io/pkg/MASS/man/qda.html">MASS::qda</a></code>, <code>kknn</code>, and bayespred <code>bpmfit</code> and <code>bpm</code> (posterior mean of risk);</p>
+<p>binary: <code>glm</code> (logit, probit, cloglog), <code>logistf</code>, <code>mgcv::gam</code>, <code>earth</code>, <code>rpart</code>, <code>partykit::ctree</code>, <code>randomForest</code>, <code>ranger</code> (<code>probability = TRUE</code>), <code>gbm</code>, <code>xgboost</code>, <code>lightgbm</code>, <code>catboost</code>, <code>glmnet</code>, <code>cv.glmnet</code>, <code>e1071::svm</code> (<code>probability = TRUE</code>), <code>e1071::naiveBayes</code>, <code>naivebayes</code>, <code>nnet</code>, <code>MASS::lda</code>, <code>MASS::qda</code>, <code>kknn</code>, and bayespred <code>bpmfit</code> and <code>bpm</code> (posterior mean of risk);</p>
 </li>
 <li>
-<p>survival: <code>coxph</code>, <code><a href="https://rdrr.io/pkg/rms/man/cph.html">rms::cph</a></code>, <code>survreg</code>, <code><a href="https://rdrr.io/pkg/rms/man/psm.html">rms::psm</a></code>, <code>flexsurvreg</code>, <code>flexsurvspline</code>, <code><a href="https://rdrr.io/pkg/rstpm2/man/gsm.html">rstpm2::stpm2</a></code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code> with <code>cox.ph()</code>, <code>ranger</code>, <code>randomForestSRC</code>, <code>aorsf</code>, <code><a href="https://rdrr.io/pkg/partykit/man/ctree.html">partykit::ctree</a></code>, <code>prodlim</code>, and bayespred.dev Bayesian Cox and parametric survival models (posterior mean of risk);</p>
+<p>survival: <code>coxph</code>, <code>rms::cph</code>, <code>survreg</code>, <code>rms::psm</code>, <code>flexsurvreg</code>, <code>flexsurvspline</code>, <code>rstpm2::stpm2</code>, <code>mgcv::gam</code> with <code>cox.ph()</code>, <code>ranger</code>, <code>randomForestSRC</code>, <code>aorsf</code>, <code>partykit::ctree</code>, <code>prodlim</code>, and bayespred.dev Bayesian Cox and parametric survival models (posterior mean of risk);</p>
 </li>
 <li>
-<p>competing risks: <code><a href="https://rdrr.io/pkg/riskRegression/man/CSC.html">riskRegression::CSC</a></code>, <code><a href="https://rdrr.io/pkg/riskRegression/man/FGR.html">riskRegression::FGR</a></code> (fitted for the requested cause), <code><a href="https://rdrr.io/pkg/cmprsk/man/crr.html">cmprsk::crr</a></code>, competing-risks <code>randomForestSRC</code>, and survival’s multi-state <code>coxph</code>.</p>
+<p>competing risks: <code>riskRegression::CSC</code>, <code>riskRegression::FGR</code> (fitted for the requested cause), <code>cmprsk::crr</code>, competing-risks <code>randomForestSRC</code>, and survival’s multi-state <code>coxph</code>.</p>
 </li>
 </ul>
-<p>Any other model whose <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> returns probabilities in the usual way, or that has a <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> method, works too. Models that only give relative risks or times (e.g.&nbsp;<code>gbm</code> and <code>glmnet</code> Cox models, <code>rpart</code> survival trees) have no route to probabilities. Before predicting, the covariates the model uses are compared with the columns of <code>data</code>, and missing ones are named in an error.</p>
+<p>Any other model whose <code>predict()</code> returns probabilities in the usual way, or that has a <code>riskRegression::predictRisk()</code> method, works too. Models that only give relative risks or times (e.g.&nbsp;<code>gbm</code> and <code>glmnet</code> Cox models, <code>rpart</code> survival trees) have no route to probabilities. Before predicting, the covariates the model uses are compared with the columns of <code>data</code>, and missing ones are named in an error.</p>
 </li>
 <li>
 <p><strong>With <code>predict_function</code></strong>, a function you write that returns the risks. It works for any model, and is the way to go when voipred stops with "Could not get predicted risks from this … model". If given, it is always used.</p>
@@ -731,7 +764,9 @@ Number of draws for <code>interval</code>. Default 1000.
 </ul>
 <p>Whichever way they are given, the risks are checked: one per row, no <code>NA</code>, values in [0, 1] (log-odds, relative risks or predicted times are rejected as scores), and not only 0s and 1s (rejected as class labels). With a model, where the model’s own outcome can be read from its formula, voipred also stops or warns if it does not match <code>outcome</code> (e.g.&nbsp;a survival model with a binary outcome, or a binary model with a survival outcome), and warns if <code>horizon</code> is beyond the model’s own follow-up.</p>
 <p>What voipred cannot check is the meaning of valid probabilities. With <code>predict_function</code>, make sure it returns the risk of the event (not the survival probability), by <code>horizon</code> and for <code>cause</code>.</p>
-</section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
+</section>
+<section id="value" class="level3">
+<h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>An object of class <code>voipred_nb</code>, a list with:</p>
 <ul>
 <li>
@@ -744,7 +779,7 @@ Number of draws for <code>interval</code>. Default 1000.
 <p><code>models</code> (the labels of the models), <code>call</code> and <code>prior</code>;</p>
 </li>
 <li>
-<p><code>prior_shapes</code> (binary outcome): the shapes <span class="math inline">\((a, b)\)</span> of the Beta priors used at each threshold, for the sensitivity and specificity (<code>se_a</code>, <code>se_b</code>, <code>sp_a</code>, <code>sp_b</code>) and the prevalence (<code>prev_a</code>, <code>prev_b</code>): the same at every threshold, except for <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_informative.html">nb_informative()</a></code>;</p>
+<p><code>prior_shapes</code> (binary outcome): the shapes <span class="math inline">\((a, b)\)</span> of the Beta priors used at each threshold, for the sensitivity and specificity (<code>se_a</code>, <code>se_b</code>, <code>sp_a</code>, <code>sp_b</code>) and the prevalence (<code>prev_a</code>, <code>prev_b</code>): the same at every threshold, except for <code>nb_informative()</code>;</p>
 </li>
 <li>
 <p><code>outcome</code>: the outcome type (<code>“binary”</code>, <code>“survival”</code> or <code>“competing”</code>), the number of patients <code>n</code>, the <code>prevalence</code> (binary: the posterior mean event rate; survival: the estimated risk of the event, or of <code>cause</code>, by the horizon), <code>events</code> (binary), and for survival outcomes <code>horizon</code>, <code>cause</code> and <code>censoring</code> (<code>“km”</code> or <code>“cipcw”</code>);</p>
@@ -759,25 +794,29 @@ Number of draws for <code>interval</code>. Default 1000.
 <p><code>observed</code>, <code>weights</code> and <code>cipcw</code>: the outcome, case weights and censoring settings, used by the value-of-information functions.</p>
 </li>
 </ul>
-<p>Like a <code>glm</code> fit, it is a list whose parts are read with <code>$</code> (e.g. <code>res$estimates</code>), and it has methods: <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> shows what was evaluated and the first rows of <code>estimates</code> (several models: their net benefits side by side); summary() gives the best strategy, sensitivity and specificity at each threshold; plot() draws the decision curve or the <span class="math inline">\(\Delta NB\)</span> curve of every model; <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> returns <code>estimates</code>; c() combines results.</p>
-</section><section id="see-also" class="level3"><h3 class="anchored" data-anchor-id="see-also">See Also</h3>
-<p><code>summary.voipred_nb()</code>, <code>plot.voipred_nb()</code>, <code>c.voipred_nb()</code>, nb_priors, <code><a href="https://rdrr.io/pkg/voipred.dev/man/cipcw_control.html">cipcw_control()</a></code>, and the value-of-information functions <code><a href="https://rdrr.io/pkg/voipred.dev/man/evpi.html">evpi()</a></code> (with P(useful) and P(best)) and <code><a href="https://rdrr.io/pkg/voipred.dev/man/evsi.html">evsi()</a></code>.</p>
-</section><section id="examples" class="level3"><h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<p>Like a <code>glm</code> fit, it is a list whose parts are read with <code>$</code> (e.g. <code>res$estimates</code>), and it has methods: <code>print()</code> shows what was evaluated and the first rows of <code>estimates</code> (several models: their net benefits side by side); summary() gives the best strategy, sensitivity and specificity at each threshold; plot() draws the decision curve or the <span class="math inline">\(\Delta NB\)</span> curve of every model; <code>as.data.frame()</code> returns <code>estimates</code>; c() combines results.</p>
+</section>
+<section id="see-also" class="level3">
+<h3 class="anchored" data-anchor-id="see-also">See Also</h3>
+<p><code>summary.voipred_nb()</code>, <code>plot.voipred_nb()</code>, <code>c.voipred_nb()</code>, nb_priors, <code>cipcw_control()</code>, and the value-of-information functions <code>evpi()</code> (with P(useful) and P(best)) and <code>evsi()</code>.</p>
+</section>
+<section id="examples" class="level3">
+<h3 class="anchored" data-anchor-id="examples">Examples</h3>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st">"voipred.dev"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df_dev_binary</span> <span class="op">&lt;-</span> <span class="va">gusto</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5000</span>, <span class="op">]</span></span>
-<span><span class="va">df_val_binary</span> <span class="op">&lt;-</span> <span class="va">gusto</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">10000</span>, <span class="op">]</span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">day30</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">Killip</span> <span class="op">+</span> <span class="va">sysbp</span> <span class="op">+</span> <span class="va">pulse</span>,</span>
-<span>           family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">df_dev_binary</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Binary outcome: the predicted risks are all that is needed</span></span>
-<span><span class="va">df_val_binary</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">fit</span>, newdata <span class="op">=</span> <span class="va">df_val_binary</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>              predicted_risk <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p</span>,</span>
-<span>              outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>              thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.3</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">res</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"voipred.dev"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df_dev_binary <span class="ot">&lt;-</span> gusto[<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, ]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>df_val_binary <span class="ot">&lt;-</span> gusto[<span class="dv">5001</span><span class="sc">:</span><span class="dv">10000</span>, ]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(day30 <span class="sc">~</span> age <span class="sc">+</span> Killip <span class="sc">+</span> sysbp <span class="sc">+</span> pulse,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">family =</span> binomial, <span class="at">data =</span> df_dev_binary)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Binary outcome: the predicted risks are all that is needed</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>df_val_binary<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, <span class="at">newdata =</span> df_val_binary, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">predicted_risk =</span> df_val_binary<span class="sc">$</span>p,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">thresholds =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>res</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -794,7 +833,7 @@ Number of draws for <code>interval</code>. Default 1000.
       0.09     p  0.00315 -0.07538       0  0.003145         0.7940
 # 21 more thresholds; use summary() or as.data.frame()</code></pre>
 </div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 Best strategy: treat all 0.00-0.01, p 0.02-0.30
@@ -813,18 +852,19 @@ Largest delta_NB: p 0.00791 at 0.02
       0.09     p 0.168 0.995  0.00315 -0.07538       0  0.003145         0.7940
 # 21 more thresholds; summary(x, thresholds = ) to choose</code></pre>
 </div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(res)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="nb_val_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="nb_val_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># The same, with the name of the column of `data` that holds the risks</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="st">"p"</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same, with the name of the column of `data` that holds the risks</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> <span class="st">"p"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -832,14 +872,14 @@ Largest delta_NB: p 0.00791 at 0.02
       0.05     p 0.004621 -0.03011       0 0.004621         0.6598
       0.10     p 0.003111 -0.08733       0 0.003111         0.8140</code></pre>
 </div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Several models: their risks in one call</span></span>
-<span><span class="va">fit_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">day30</span> <span class="op">~</span> <span class="va">age</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">df_dev_binary</span><span class="op">)</span></span>
-<span><span class="va">df_val_binary</span><span class="op">$</span><span class="va">p_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">fit_age</span>, newdata <span class="op">=</span> <span class="va">df_val_binary</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
-<span><span class="va">both</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>               predicted_risk <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Full <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p</span>, `Age only` <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p_age</span><span class="op">)</span>,</span>
-<span>               outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>               thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.3</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">both</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Several models: their risks in one call</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fit_age <span class="ot">&lt;-</span> <span class="fu">glm</span>(day30 <span class="sc">~</span> age, <span class="at">family =</span> binomial, <span class="at">data =</span> df_dev_binary)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>df_val_binary<span class="sc">$</span>p_age <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_age, <span class="at">newdata =</span> df_val_binary, <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>both <span class="ot">&lt;-</span> <span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">predicted_risk =</span> <span class="fu">list</span>(<span class="at">Full =</span> df_val_binary<span class="sc">$</span>p, <span class="st">`</span><span class="at">Age only</span><span class="st">`</span> <span class="ot">=</span> df_val_binary<span class="sc">$</span>p_age),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>               <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>               <span class="at">thresholds =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.3</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>both</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of Full, Age only: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -866,7 +906,7 @@ Largest delta_NB: p 0.00791 at 0.02
       0.09 Age only  0.00000 -0.07538       0  0.000000         0.7622
 # 21 more thresholds; use summary() or as.data.frame()</code></pre>
 </div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">both</span>, thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(both, <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of Full, Age only: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 Best strategy: treat all 0.00-0.01, Full 0.02-0.30
@@ -883,18 +923,19 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
          0.8140
          0.7860</code></pre>
 </div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">both</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(both)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="nb_val_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="nb_val_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the same with column names, with the fitted models, or a mix</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Full <span class="op">=</span> <span class="st">"p"</span>, `Age only` <span class="op">=</span> <span class="st">"p_age"</span><span class="op">)</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the same with column names, with the fitted models, or a mix</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> <span class="fu">list</span>(<span class="at">Full =</span> <span class="st">"p"</span>, <span class="st">`</span><span class="at">Age only</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"p_age"</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of Full, Age only: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -904,10 +945,10 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.10     Full 0.003111 -0.08733       0 0.003111         0.8140
       0.10 Age only 0.000000 -0.08733       0 0.000000         0.7860</code></pre>
 </div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Full <span class="op">=</span> <span class="va">fit</span>, `Age only` <span class="op">=</span> <span class="va">fit_age</span><span class="op">)</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> <span class="fu">list</span>(<span class="at">Full =</span> fit, <span class="st">`</span><span class="at">Age only</span><span class="st">`</span> <span class="ot">=</span> fit_age),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of Full, Age only: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -917,10 +958,10 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.10     Full 0.003111 -0.08733       0 0.003111         0.8140
       0.10 Age only 0.000000 -0.08733       0 0.000000         0.7860</code></pre>
 </div>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Full <span class="op">=</span> <span class="va">fit</span>, `Age only` <span class="op">=</span> <span class="st">"p_age"</span><span class="op">)</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> <span class="fu">list</span>(<span class="at">Full =</span> fit, <span class="st">`</span><span class="at">Age only</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"p_age"</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of Full, Age only: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -930,12 +971,12 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.10     Full 0.003111 -0.08733       0 0.003111         0.8140
       0.10 Age only 0.000000 -0.08733       0 0.000000         0.7860</code></pre>
 </div>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
-<span><span class="co"># prediction function</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">fit</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># prediction function</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> fit,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of fit: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -943,12 +984,12 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.05   fit 0.004621 -0.03011       0 0.004621         0.6598
       0.10   fit 0.003111 -0.08733       0 0.003111         0.8140</code></pre>
 </div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">fit</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>       predict_function <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">model</span>, <span class="va">newdata</span>, <span class="va">...</span><span class="op">)</span></span>
-<span>     <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, <span class="va">newdata</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> fit,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">predict_function =</span> <span class="cf">function</span>(model, newdata, ...)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>     <span class="fu">predict</span>(model, newdata, <span class="at">type =</span> <span class="st">"response"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of fit: binary, n = 5000, 107 events (2.1%), prior improper Beta(0, 0)
 
@@ -956,12 +997,12 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.05   fit 0.004621 -0.03011       0 0.004621         0.6598
       0.10   fit 0.003111 -0.08733       0 0.003111         0.8140</code></pre>
 </div>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Optional prior information (binary outcome); the default uses the data only</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>       prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_uniform</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional prior information (binary outcome); the default uses the data only</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> df_val_binary<span class="sc">$</span>p,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>),</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">prior =</span> <span class="fu">nb_uniform</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p: binary, n = 5000, 107 events (2.2%), prior uniform Beta(1, 1)
 
@@ -969,11 +1010,11 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.05     p 0.004757 -0.02990       0 0.004757         0.6586
       0.10     p 0.003253 -0.08712       0 0.003253         0.8134</code></pre>
 </div>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>       prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_priors.html">nb_beta</a></span><span class="op">(</span>prevalence <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">93</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_binary,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> df_val_binary<span class="sc">$</span>p,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="st">"day30"</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.1</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">prior =</span> <span class="fu">nb_beta</span>(<span class="at">prevalence =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">93</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p: binary, n = 5000, 107 events (2.2%), prior Beta: prevalence Beta(7, 93), sensitivity Beta(0, 0), specificity Beta(0, 0)
 
@@ -981,22 +1022,22 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.05     p 0.004862 -0.02910       0 0.004862         0.6453
       0.10     p 0.003272 -0.08627       0 0.003272         0.8059</code></pre>
 </div>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Survival: death by 5 years (Rotterdam breast cancer data)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
-<span><span class="va">rott</span> <span class="op">&lt;-</span> <span class="va">rotterdam</span></span>
-<span><span class="va">rott</span><span class="op">$</span><span class="va">years</span> <span class="op">&lt;-</span> <span class="va">rott</span><span class="op">$</span><span class="va">dtime</span> <span class="op">/</span> <span class="fl">365.25</span></span>
-<span><span class="va">df_dev_survival</span> <span class="op">&lt;-</span> <span class="va">rott</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">1500</span>, <span class="op">]</span></span>
-<span><span class="va">df_val_survival</span> <span class="op">&lt;-</span> <span class="va">rott</span><span class="op">[</span><span class="fl">1501</span><span class="op">:</span><span class="fl">2982</span>, <span class="op">]</span></span>
-<span><span class="va">cox</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">size</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
-<span>             data <span class="op">=</span> <span class="va">df_dev_survival</span><span class="op">)</span></span>
-<span><span class="co"># the predicted risks of death by 5 years</span></span>
-<span><span class="va">sf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html">survfit</a></span><span class="op">(</span><span class="va">cox</span>, newdata <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">)</span></span>
-<span><span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">sf</span>, times <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">$</span><span class="va">surv</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
-<span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Survival: death by 5 years (Rotterdam breast cancer data)</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>rott <span class="ot">&lt;-</span> rotterdam</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>rott<span class="sc">$</span>years <span class="ot">&lt;-</span> rott<span class="sc">$</span>dtime <span class="sc">/</span> <span class="fl">365.25</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>df_dev_survival <span class="ot">&lt;-</span> rott[<span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>, ]</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>df_val_survival <span class="ot">&lt;-</span> rott[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2982</span>, ]</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>cox <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, death) <span class="sc">~</span> age <span class="sc">+</span> size <span class="sc">+</span> nodes <span class="sc">+</span> grade,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">data =</span> df_dev_survival)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co"># the predicted risks of death by 5 years</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>sf <span class="ot">&lt;-</span> <span class="fu">survfit</span>(cox, <span class="at">newdata =</span> df_val_survival)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>df_val_survival<span class="sc">$</span>p5 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">summary</span>(sf, <span class="at">times =</span> <span class="dv">5</span>)<span class="sc">$</span>surv[<span class="dv">1</span>, ]</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_survival,</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> df_val_survival<span class="sc">$</span>p5,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="sc">~</span> <span class="fu">Surv</span>(years, death),</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">horizon =</span> <span class="dv">5</span>,</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring KM, prior improper Beta(0, 0)
 
@@ -1005,13 +1046,13 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2    p5   0.0341 0.3481       0  -0.3140         -1.256
        0.3    p5   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
-<span><span class="co"># prediction function (here the same risks as above)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">cox</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
-<span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># prediction function (here the same risks as above)</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_survival,</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> cox,</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="sc">~</span> <span class="fu">Surv</span>(years, death),</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">horizon =</span> <span class="dv">5</span>,</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of cox: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring KM, prior improper Beta(0, 0)
 
@@ -1020,13 +1061,13 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2   cox   0.0341 0.3481       0  -0.3140         -1.256
        0.3   cox   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">cox</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
-<span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       predict_function <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">model</span>, <span class="va">newdata</span>, <span class="va">horizon</span>, <span class="va">...</span><span class="op">)</span></span>
-<span>     <span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html">survfit</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="va">newdata</span><span class="op">)</span>, times <span class="op">=</span> <span class="va">horizon</span><span class="op">)</span><span class="op">$</span><span class="va">surv</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_survival,</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> cox,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="sc">~</span> <span class="fu">Surv</span>(years, death),</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">horizon =</span> <span class="dv">5</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>),</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">predict_function =</span> <span class="cf">function</span>(model, newdata, horizon, ...)</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>     <span class="dv">1</span> <span class="sc">-</span> <span class="fu">summary</span>(<span class="fu">survfit</span>(model, <span class="at">newdata =</span> newdata), <span class="at">times =</span> horizon)<span class="sc">$</span>surv[<span class="dv">1</span>, ])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of cox: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring KM, prior improper Beta(0, 0)
 
@@ -1035,14 +1076,14 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2   cox   0.0341 0.3481       0  -0.3140         -1.256
        0.3   cox   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># The same with conditional IPCW: censoring depends on age, nodes and grade</span></span>
-<span><span class="co"># (a Cox model of the censoring times, fitted by voipred)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
-<span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       cipcw <span class="op">=</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same with conditional IPCW: censoring depends on age, nodes and grade</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (a Cox model of the censoring times, fitted by voipred)</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_survival,</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> df_val_survival<span class="sc">$</span>p5,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="sc">~</span> <span class="fu">Surv</span>(years, death),</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">horizon =</span> <span class="dv">5</span>,</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>),</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">cipcw =</span> <span class="sc">~</span> age <span class="sc">+</span> nodes <span class="sc">+</span> grade)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring cIPCW (coxph), prior improper Beta(0, 0)
 
@@ -1051,15 +1092,15 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2    p5   0.0340 0.3482       0  -0.3142         -1.257
        0.3    p5   0.0159 0.2550       0  -0.2391         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># or your own censoring model, fitted to the validation data</span></span>
-<span><span class="va">cens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
-<span>              data <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
-<span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
-<span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
-<span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       cipcw <span class="op">=</span> <span class="va">cens</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># or your own censoring model, fitted to the validation data</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>cens <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, death <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">~</span> age <span class="sc">+</span> nodes <span class="sc">+</span> grade,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">data =</span> df_val_survival)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nb_val</span>(<span class="at">data =</span> df_val_survival,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">predicted_risk =</span> df_val_survival<span class="sc">$</span>p5,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">outcome =</span> <span class="sc">~</span> <span class="fu">Surv</span>(years, death),</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">horizon =</span> <span class="dv">5</span>,</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">thresholds =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>),</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">cipcw =</span> cens)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring cIPCW (coxph), prior improper Beta(0, 0)
 
@@ -1071,7 +1112,11 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
 </div>
 
 
-</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1482,7 +1527,9 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       }
     }
   });
-  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
       <a href="../man/nb_priors.html" class="pagination-link" aria-label="nb_priors">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">nb_priors</span>
       </a>          
@@ -1494,7 +1541,8 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
+<footer class="footer">
+  <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Developed by Amirhosein Farahmand, Mohsen Sadatsafavi and Laure Wynants.</p>
 </div>   
@@ -1506,6 +1554,8 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
 </div>
   </div>
 </footer>
+
+
 
 
 </body></html>

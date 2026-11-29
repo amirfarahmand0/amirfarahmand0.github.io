@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta charset="UTF-8">
+
+<meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.32">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
 <title>k_value – voipred</title>
 <style>
 code{white-space: pre-wrap;}
@@ -53,6 +57,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
@@ -75,7 +80,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-91d7da1476328ce26b10d97735d7b180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -101,7 +107,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -127,7 +138,9 @@ window.Quarto = {
   typesetMath
 };
 </script>
+
 </head>
+
 <body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -293,7 +306,9 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">voipred</span>
@@ -305,7 +320,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link active" href="../vignettes/voipred.html" aria-current="page"> 
 <span class="menu-text">Tutorial</span></a>
   </li>  
@@ -314,19 +329,21 @@ window.Quarto = {
 <span class="menu-text">Reference</span></a>
   </li>  
 </ul>
-<ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item compact">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/amirfarahmand0/voipred_dev"> <i class="bi bi-github" role="img" aria-label="voipred on GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-</div> <!-- /navcollapse -->
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -334,11 +351,15 @@ window.Quarto = {
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -352,15 +373,15 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/voipred.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Introduction to voipred</span></a>
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -369,8 +390,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/c.voipred_nb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">c.voipred_nb</span></a>
@@ -467,7 +488,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../CITATION.html" class="sidebar-item-text sidebar-link">
@@ -475,38 +496,50 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-<li>
-<a href="#the-k-value-from-subgroup-specific-net-benefits" id="toc-the-k-value-from-subgroup-specific-net-benefits" class="nav-link active" data-scroll-target="#the-k-value-from-subgroup-specific-net-benefits">The K-value from subgroup-specific net benefits</a>
+  <li><a href="#the-k-value-from-subgroup-specific-net-benefits" id="toc-the-k-value-from-subgroup-specific-net-benefits" class="nav-link active" data-scroll-target="#the-k-value-from-subgroup-specific-net-benefits">The K-value from subgroup-specific net benefits</a>
   <ul>
-<li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  </ul></li>
   </ul>
-</li>
-  </ul></nav>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/k_value.html">k_value</a></li></ol></nav></header><section id="the-k-value-from-subgroup-specific-net-benefits" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="the-k-value-from-subgroup-specific-net-benefits">The K-value from subgroup-specific net benefits</h2>
-<section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/k_value.html">k_value</a></li></ol></nav></header>
+
+
+
+
+
+<section id="the-k-value-from-subgroup-specific-net-benefits" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-k-value-from-subgroup-specific-net-benefits">The K-value from subgroup-specific net benefits</h2>
+<section id="description" class="level3">
+<h3 class="anchored" data-anchor-id="description">Description</h3>
 <p>The K-value of Wang et al.&nbsp;for two subgroups, from their differences in net benefit (e.g.&nbsp;published values), without patient data: the critical ratio <span class="math inline">\(k_1/k_2\)</span> of the incremental utility of a true positive relative to a false negative (<span class="math inline">\(a - c\)</span>) at which population-level net benefit and population utility start to favour different strategies,</p>
 <p style="text-align: center;">
-</p>
-<p><span class="math inline">\(K = -\frac{n_2 \Delta NB_2}{n_1 \Delta NB_1}.\)</span></p>
-<p>It is defined when the two <span class="math inline">\(\Delta NB\)</span> have opposite signs. When <span class="math inline">\(k_1 &gt; k_2\)</span>, population net benefit and utility favour different strategies if <span class="math inline">\(k_1/k_2 &gt; K\)</span>; when <span class="math inline">\(k_1 &lt; k_2\)</span>, if <span class="math inline">\(k_1/k_2 &lt; K\)</span>. With patient data, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> of a result of <code><a href="https://rdrr.io/pkg/voipred.dev/man/nb_val.html">nb_val()</a></code> with <code>subgroup</code> gives the same check at every threshold.</p>
-</section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
+</p><p><span class="math inline">\(K = -\frac{n_2 \Delta NB_2}{n_1 \Delta NB_1}.\)</span></p>
+<p>It is defined when the two <span class="math inline">\(\Delta NB\)</span> have opposite signs. The population difference in net benefit has the sign of <span class="math inline">\(\Delta NB_1 (1 - K)\)</span> and the population difference in utility that of <span class="math inline">\(\Delta NB_1 (k_1/k_2 - K)\)</span>, so population net benefit and population utility favour different strategies exactly when <span class="math inline">\(K\)</span> lies between 1 and <span class="math inline">\(k_1/k_2\)</span>: if <span class="math inline">\(K &gt; 1\)</span>, when <span class="math inline">\(k_1/k_2 &gt; K\)</span>; if <span class="math inline">\(K &lt; 1\)</span>, when <span class="math inline">\(k_1/k_2 &lt; K\)</span>. With patient data, <code>summary()</code> of a result of <code>nb_val()</code> with <code>subgroup</code> gives the same check at every threshold.</p>
+</section>
+<section id="usage" class="level3">
+<h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">k_value(diff_nb, shares = NULL, k = NULL)
 </code></pre>
-</section><section id="arguments" class="level3"><h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+</section>
+<section id="arguments" class="level3">
+<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
 <table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
@@ -532,42 +565,53 @@ Optional relative sizes of the two subgroups, named like <code>diff_nb</code>. D
 Optional <span class="math inline">\(a - c\)</span> of each subgroup (e.g.&nbsp;the relative risk reductions of the treatment), named like <code>diff_nb</code>.
 </td>
 </tr>
-</tbody></table></section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
+</tbody></table>
+</section>
+<section id="value" class="level3">
+<h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>An object of class <code>voipred_k_value</code>, a list with <code>diff_nb</code>, <code>shares</code>, <code>K</code> (NA when the signs are the same), <code>k</code> and <code>consistent</code> (with <code>k</code>: whether population net benefit and population utility favour the same strategy), printed as a short report.</p>
-</section><section id="references" class="level3"><h3 class="anchored" data-anchor-id="references">References</h3>
+</section>
+<section id="references" class="level3">
+<h3 class="anchored" data-anchor-id="references">References</h3>
 <p>Wang J, Wang KZ, Van Calster B, van Geloven N, Steyerberg E, Wynants L. Population-level decision curve analysis may mislead the evaluation of prediction model usefulness under subgroup utility heterogeneity.</p>
-</section><section id="examples" class="level3"><h3 class="anchored" data-anchor-id="examples">Examples</h3>
+</section>
+<section id="examples" class="level3">
+<h3 class="anchored" data-anchor-id="examples">Examples</h3>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st">"voipred.dev"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># SCORE2 at a 3% threshold (the case study of Wang et al.)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/k_value.html">k_value</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Men <span class="op">=</span> <span class="op">-</span><span class="fl">0.0016</span>, Women <span class="op">=</span> <span class="fl">0.00345</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"voipred.dev"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># SCORE2 at a 3% threshold (the case study of Wang et al.)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">k_value</span>(<span class="fu">c</span>(<span class="at">Men =</span> <span class="sc">-</span><span class="fl">0.0016</span>, <span class="at">Women =</span> <span class="fl">0.00345</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Subgroup difference in net benefit (diff_NB): Men -0.00160, Women 0.00345 (opposite signs)
 Shares: Men 50%, Women 50%
 K-value (k_Men / k_Women): 2.156
-Population NB and population utility favour different strategies if k_Men / k_Women is beyond 2.156 (above it when k_Men &gt; k_Women, below it when k_Men &lt; k_Women).</code></pre>
+Population NB and population utility favour different strategies if k_Men / k_Women is above 2.156 (i.e. when the K-value lies between 1 and k_Men / k_Women).</code></pre>
 </div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/k_value.html">k_value</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Men <span class="op">=</span> <span class="op">-</span><span class="fl">0.0016</span>, Women <span class="op">=</span> <span class="fl">0.00345</span><span class="op">)</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Men <span class="op">=</span> <span class="fl">0.28</span>, Women <span class="op">=</span> <span class="fl">0.15</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">k_value</span>(<span class="fu">c</span>(<span class="at">Men =</span> <span class="sc">-</span><span class="fl">0.0016</span>, <span class="at">Women =</span> <span class="fl">0.00345</span>), <span class="at">k =</span> <span class="fu">c</span>(<span class="at">Men =</span> <span class="fl">0.28</span>, <span class="at">Women =</span> <span class="fl">0.15</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Subgroup difference in net benefit (diff_NB): Men -0.00160, Women 0.00345 (opposite signs)
 Shares: Men 50%, Women 50%
 K-value (k_Men / k_Women): 2.156
-Population NB and population utility favour different strategies if k_Men / k_Women is beyond 2.156 (above it when k_Men &gt; k_Women, below it when k_Men &lt; k_Women).
+Population NB and population utility favour different strategies if k_Men / k_Women is above 2.156 (i.e. when the K-value lies between 1 and k_Men / k_Women).
 With k: k_Men / k_Women = 1.867, so population NB and population utility favour the same strategy.</code></pre>
 </div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/voipred.dev/man/k_value.html">k_value</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Men <span class="op">=</span> <span class="op">-</span><span class="fl">0.0016</span>, Women <span class="op">=</span> <span class="fl">0.00345</span><span class="op">)</span>, k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Men <span class="op">=</span> <span class="fl">0.28</span>, Women <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">k_value</span>(<span class="fu">c</span>(<span class="at">Men =</span> <span class="sc">-</span><span class="fl">0.0016</span>, <span class="at">Women =</span> <span class="fl">0.00345</span>), <span class="at">k =</span> <span class="fu">c</span>(<span class="at">Men =</span> <span class="fl">0.28</span>, <span class="at">Women =</span> <span class="fl">0.12</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Subgroup difference in net benefit (diff_NB): Men -0.00160, Women 0.00345 (opposite signs)
 Shares: Men 50%, Women 50%
 K-value (k_Men / k_Women): 2.156
-Population NB and population utility favour different strategies if k_Men / k_Women is beyond 2.156 (above it when k_Men &gt; k_Women, below it when k_Men &lt; k_Women).
+Population NB and population utility favour different strategies if k_Men / k_Women is above 2.156 (i.e. when the K-value lies between 1 and k_Men / k_Women).
 With k: k_Men / k_Women = 2.333, so population NB and population utility favour different strategies.</code></pre>
 </div>
 </div>
 
 
-</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -978,7 +1022,9 @@ With k: k_Men / k_Women = 2.333, so population NB and population utility favour 
       }
     }
   });
-  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
       <a href="../man/gusto.html" class="pagination-link" aria-label="gusto">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">gusto</span>
       </a>          
@@ -990,7 +1036,8 @@ With k: k_Men / k_Women = 2.333, so population NB and population utility favour 
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
+<footer class="footer">
+  <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Developed by Amirhosein Farahmand, Mohsen Sadatsafavi and Laure Wynants.</p>
 </div>   
@@ -1002,6 +1049,8 @@ With k: k_Men / k_Women = 2.333, so population NB and population utility favour 
 </div>
   </div>
 </footer>
+
+
 
 
 </body></html>
