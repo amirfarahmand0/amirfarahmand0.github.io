@@ -1,6 +1,6 @@
 # voipred
 
-voipred (the R package `voipred.dev`) evaluates clinical prediction models in
+voipred (the R package `voipred`) evaluates clinical prediction models in
 a validation sample by their **clinical utility**, and quantifies how much the
 remaining uncertainty matters for the decision of whether to use them.
 
@@ -25,7 +25,17 @@ remaining uncertainty matters for the decision of whether to use them.
 ```r
 # install.packages("remotes")
 remotes::install_github("amirfarahmand0/voipred_dev")
+library(voipred)
 ```
+
+This installs voipred and the packages it needs.
+
+- voipred contains compiled (C++) code, so installing it needs a compiler:
+  Rtools on Windows, the Xcode command line tools on macOS.
+- Interactive plots (`interactive = TRUE`) need one more package, which is
+  optional: `install.packages("plotly")`.
+- Install or update in a new R session (RStudio: Session > Restart R): R
+  cannot replace a package that is loaded.
 
 ## Get started
 
@@ -38,6 +48,6 @@ reporting. The Reference (in the menu) documents every function.
 
 - **Amirhosein Farahmand**, author and maintainer
 - **Mohsen Sadatsafavi**, author
-- **Laure Wynants**, author
+- **Laure Wynants**, author and PI
 
 To cite voipred, see [Citation](CITATION.html).

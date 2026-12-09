@@ -493,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="voipred" class="level1">
 <h1>voipred</h1>
-<p>voipred (the R package <code>voipred.dev</code>) evaluates clinical prediction models in a validation sample by their <strong>clinical utility</strong>, and quantifies how much the remaining uncertainty matters for the decision of whether to use them.</p>
+<p>voipred (the R package <code>voipred</code>) evaluates clinical prediction models in a validation sample by their <strong>clinical utility</strong>, and quantifies how much the remaining uncertainty matters for the decision of whether to use them.</p>
 <ul>
 <li><strong>Net benefit and decision curves</strong> (<code>nb_val()</code>), for binary, survival and competing-risk outcomes, for one model or several compared on the same patients; with Kaplan-Meier or conditional inverse probability of censoring weights (cIPCW) for informative censoring.</li>
 <li><strong>Value of information analysis</strong>: the expected value of perfect information (EVPI), the probability that each model is useful and that each strategy is the best (<code>evpi()</code>), and the expected value of sample information of a further validation study (<code>evsi()</code>).</li>
@@ -504,7 +504,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"amirfarahmand0/voipred_dev"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"amirfarahmand0/voipred_dev"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(voipred)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>This installs voipred and the packages it needs.</p>
+<ul>
+<li>voipred contains compiled (C++) code, so installing it needs a compiler: Rtools on Windows, the Xcode command line tools on macOS.</li>
+<li>Interactive plots (<code>interactive = TRUE</code>) need one more package, which is optional: <code>install.packages("plotly")</code>.</li>
+<li>Install or update in a new R session (RStudio: Session &gt; Restart R): R cannot replace a package that is loaded.</li>
+</ul>
 </section>
 <section id="get-started" class="level2">
 <h2 class="anchored" data-anchor-id="get-started">Get started</h2>
@@ -515,7 +522,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Amirhosein Farahmand</strong>, author and maintainer</li>
 <li><strong>Mohsen Sadatsafavi</strong>, author</li>
-<li><strong>Laure Wynants</strong>, author</li>
+<li><strong>Laure Wynants</strong>, author and PI</li>
 </ul>
 <p>To cite voipred, see <a href="CITATION.html">Citation</a>.</p>
 
