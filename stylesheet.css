@@ -35,9 +35,8 @@ p { margin: 0 0 12px; }
 
 /* header */
 header { text-align: center; margin-bottom: 26px; }
-.photo { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
-h1 { font-size: 23px; font-weight: 600; line-height: 1.25; color: var(--strong); margin: 14px 0 2px; }
-.role { color: var(--muted); font-size: 14px; margin: 0; }
+.photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; }
+h1 { font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--strong); margin: 16px 0 0; }
 
 .profiles { margin-top: 16px; font-size: 14px; }
 .profiles a { color: var(--text); margin-right: 18px; white-space: nowrap; }
