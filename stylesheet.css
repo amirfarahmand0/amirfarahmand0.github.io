@@ -66,8 +66,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .pubs p { margin: 0; font-size: 16.5px; }
 .pubs .venue { font-style: italic; }
 .pubs .summary { color: var(--muted); }
-.pubs .links { margin-top: 2px; }
-.pubs .links a { margin-right: 18px; }
+.pubs .links { margin-top: 4px; }
+.pubs .links a { margin-right: 20px; white-space: nowrap; }
+.pubs .links .icon { color: var(--link); margin-right: 6px; }
 .plain li { margin-bottom: 9px; }
 
 @media (max-width: 640px) {
