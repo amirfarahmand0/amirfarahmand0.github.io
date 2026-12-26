@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta charset="UTF-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.11.10">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>cipcw_control – voipred</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -61,21 +67,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../man/evpi.html" rel="next">
-<link href="../man/c.voipred_nb.html" rel="prev">
+<link href="../man/calc_NB_moments.html" rel="prev">
+<link href="../man/figures/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-91d7da1476328ce26b10d97735d7b180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-ed302daf9606b8a8e678ffa1051b6720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4f9e4a8959d79525b5c19c97846a1d7d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ed302daf9606b8a8e678ffa1051b6720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -101,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -112,7 +120,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -128,7 +136,7 @@ window.Quarto = {
 };
 </script>
 </head>
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +159,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +189,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +295,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -293,22 +309,58 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../man/figures/logo.png" alt="voipred logo" class="navbar-logo light-content"><img src="../man/figures/logo.png" alt="voipred logo" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">voipred</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
 <li class="nav-item">
     <a class="nav-link active" href="../vignettes/voipred.html" aria-current="page"> 
-<span class="menu-text">Tutorial</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-articles" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Articles</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
+<li>
+    <a class="dropdown-item" href="../vignettes/net-benefit.html">
+ <span class="dropdown-text">Net benefit and decision curves</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/value-of-information.html">
+ <span class="dropdown-text">Value of information</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/priors.html">
+ <span class="dropdown-text">Prior information</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/choosing-priors.html">
+ <span class="dropdown-text">Choosing a prior</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/survival.html">
+ <span class="dropdown-text">Survival and competing risks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/subgroups.html">
+ <span class="dropdown-text">Subgroups</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/reporting.html">
+ <span class="dropdown-text">Plots, tables and reporting</span></a>
+  </li>  
+    </ul>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="../man/nb_val.html"> 
 <span class="menu-text">Reference</span></a>
@@ -323,20 +375,21 @@ window.Quarto = {
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/cipcw_control.html">cipcw_control</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/cipcw_control.html">cipcw_control</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
@@ -346,34 +399,77 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Articles</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tutorial</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/voipred.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to voipred</span></a>
+ <span class="menu-text">Get started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/net-benefit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Net benefit and decision curves</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/value-of-information.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Value of information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/priors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prior information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/survival.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survival and competing risks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/subgroups.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subgroups</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/reporting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plots, tables and reporting</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Advanced</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show"></ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/c.voipred_nb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">c.voipred_nb</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/calc_NB_moments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">calc_NB_moments</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -386,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/evpi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">evpi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/evpi_val.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">evpi_val</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -404,6 +506,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/k_value.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">k_value</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/mu_max_trunc_bvn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">mu_max_trunc_bvn</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -479,12 +587,12 @@ window.Quarto = {
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
 <li>
 <a href="#settings-for-conditional-ipcw-net-benefit-optional" id="toc-settings-for-conditional-ipcw-net-benefit-optional" class="nav-link active" data-scroll-target="#settings-for-conditional-ipcw-net-benefit-optional">Settings for conditional IPCW net benefit (optional)</a>
-  <ul>
+  <ul class="collapse">
 <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
@@ -496,9 +604,9 @@ window.Quarto = {
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/cipcw_control.html">cipcw_control</a></li></ol></nav></header><section id="settings-for-conditional-ipcw-net-benefit-optional" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="settings-for-conditional-ipcw-net-benefit-optional">Settings for conditional IPCW net benefit (optional)</h2>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/cipcw_control.html">cipcw_control</a></li></ol></nav></header><section id="settings-for-conditional-ipcw-net-benefit-optional" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="settings-for-conditional-ipcw-net-benefit-optional">Settings for conditional IPCW net benefit (optional)</h2>
 <section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Conditional inverse probability of censoring weighting (cIPCW) allows censoring to depend on covariates: it assumes censoring is independent of the event time <em>given</em> the covariates of the censoring model. It is used when <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> is given <code>cipcw</code>, and most analyses need nothing more than the covariates, <code>cipcw = ~ age + nodes</code> (option 1 below, with the default truncation). <code><a href="https://rdrr.io/pkg/voipred/man/cipcw_control.html">cipcw_control()</a></code> is only needed for the other options: your own censoring model, given weights, another truncation, <code>ties</code>, or your own predict and refit functions.</p>
+<p>Conditional inverse probability of censoring weighting (cIPCW) allows censoring to depend on covariates: it assumes censoring is independent of the event time <em>given</em> the covariates of the censoring model. It is used when <code><a href="../man/nb_val.html">nb_val()</a></code> is given <code>cipcw</code>, and most analyses need nothing more than the covariates, <code>cipcw = ~ age + nodes</code> (option 1 below, with the default truncation). <code><a href="../man/cipcw_control.html">cipcw_control()</a></code> is only needed for the other options: your own censoring model, given weights, another truncation, <code>ties</code>, or your own predict and refit functions.</p>
 </section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">cipcw_control(
   formula = NULL,
@@ -512,7 +620,7 @@ window.Quarto = {
 )
 </code></pre>
 </section><section id="arguments" class="level3"><h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
-<table>
+<table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
 <code id="formula">formula</code>
@@ -526,7 +634,7 @@ Option 1: the covariates of the censoring, a one-sided formula such as <code>~ a
 <code id="model">model</code>
 </td>
 <td>
-Option 2: a survival model fitted to the censoring times of the validation data <code>data</code> passed to <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> (same patients), with censoring as the event, e.g.&nbsp;<code>coxph(Surv(time, status == 0) ~ x, data = val)</code>.
+Option 2: a survival model fitted to the censoring times of the validation data <code>data</code> passed to <code><a href="../man/nb_val.html">nb_val()</a></code> (same patients), with censoring as the event, e.g.&nbsp;<code>coxph(Surv(time, status == 0) ~ x, data = val)</code>.
 </td>
 </tr>
 <tr>
@@ -566,17 +674,17 @@ Option 2, optional: a <code style="white-space: pre;">function(model, newdata, t
 <code id="refit_function">refit_function</code>
 </td>
 <td>
-Option 2, optional: a <code style="white-space: pre;">function(data, weights)</code> returning the censoring model fitted to <code>data</code> (the validation data given to <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>, restricted to the patients with a positive weight in a draw) with case weights <code>weights</code> (the Bayesian-bootstrap weights of the draw, positive and averaging 1, times the case weights of <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> if any; in <code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code> also whole numbers for the pooled samples), e.g. <code>function(data, weights) coxph(Surv(time, status == 0) ~ x, data = data, weights = weights)</code>. Used by the value-of-information functions to refit the censoring model in every draw (see "Uncertainty"). Needed for a censoring model voipred cannot refit with case weights by itself.
+Option 2, optional: a <code style="white-space: pre;">function(data, weights)</code> returning the censoring model fitted to <code>data</code> (the validation data given to <code><a href="../man/nb_val.html">nb_val()</a></code>, restricted to the patients with a positive weight in a draw) with case weights <code>weights</code> (the Bayesian-bootstrap weights of the draw, positive and averaging 1, times the case weights of <code><a href="../man/nb_val.html">nb_val()</a></code> if any; in <code><a href="../man/evsi.html">evsi()</a></code> also whole numbers for the pooled samples), e.g. <code>function(data, weights) coxph(Surv(time, status == 0) ~ x, data = data, weights = weights)</code>. Used by the value-of-information functions to refit the censoring model in every draw (see "Uncertainty"). Needed for a censoring model voipred cannot refit with case weights by itself.
 </td>
 </tr>
 </tbody></table></section><section id="details" class="level3"><h3 class="anchored" data-anchor-id="details">Details</h3>
 <p>There are three ways to give the censoring information:</p>
-<p><strong>1. The covariates of the censoring</strong> (<code style="white-space: pre;">formula =</code>, or simply <code>cipcw = ~ age + nodes</code> in <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>). voipred fits a Cox model of the censoring times of the validation data on them, <code>coxph(Surv(time, censored) ~ age + nodes)</code>, with only true censoring as the event (with competing risks, patients with a competing event are not censored), weighted by the case weights of <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> if any, and refits it in every draw of the value-of-information functions. A two-sided formula (e.g.&nbsp;<code>Surv(time, status == 0) ~ age + nodes</code>) is fitted as it is.</p>
-<p><strong>2. A fitted censoring model</strong> (<code style="white-space: pre;">model =</code>, or <code style="white-space: pre;">cipcw = &lt;model&gt;</code> in <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>). Fit any survival model to the <em>censoring</em> times in the validation data, i.e.&nbsp;with the censored patients as the "events": <code>Surv(time, status == 0)</code>. With competing risks, only true censoring is censoring: patients with a competing event are not censored (<code>Surv(time, status == “censored”)</code>, not <code>status != cause</code>). voipred predicts from the model the probability of remaining uncensored just before each patient’s own time and at the horizon, in the same way as it predicts risks from a model in <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>: through <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> (e.g. <code>coxph</code> with <code>x = TRUE</code>, <code><a href="https://rdrr.io/pkg/rms/man/cph.html">rms::cph</a></code>, <code>survreg</code>, <code>flexsurvreg</code>, <code>ranger</code>, <code>randomForestSRC</code>, a Kaplan-Meier <code>prodlim</code> fit), or voipred’s own code for models riskRegression cannot handle (<code>coxph</code> without <code>x = TRUE</code>, <code>aorsf</code>, <code>partykit</code> survival trees, <code>rstpm2::stpm2</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code> with <code>cox.ph()</code>). For any other model, give <code>predict_function</code> (or the weights, option 3). Where the model’s outcome can be read from its formula, voipred checks it against <code>data</code>: it stops if the model was fitted to the event (for competing risks: to the cause of interest, to another cause or to all events together), and warns if the check is not possible or if the model was fitted to a different number of patients than <code>data</code> has.</p>
+<p><strong>1. The covariates of the censoring</strong> (<code style="white-space: pre;">formula =</code>, or simply <code>cipcw = ~ age + nodes</code> in <code><a href="../man/nb_val.html">nb_val()</a></code>). voipred fits a Cox model of the censoring times of the validation data on them, <code>coxph(Surv(time, censored) ~ age + nodes)</code>, with only true censoring as the event (with competing risks, patients with a competing event are not censored), weighted by the case weights of <code><a href="../man/nb_val.html">nb_val()</a></code> if any, and refits it in every draw of the value-of-information functions. A two-sided formula (e.g.&nbsp;<code>Surv(time, status == 0) ~ age + nodes</code>) is fitted as it is.</p>
+<p><strong>2. A fitted censoring model</strong> (<code style="white-space: pre;">model =</code>, or <code style="white-space: pre;">cipcw = &lt;model&gt;</code> in <code><a href="../man/nb_val.html">nb_val()</a></code>). Fit any survival model to the <em>censoring</em> times in the validation data, i.e.&nbsp;with the censored patients as the "events": <code>Surv(time, status == 0)</code>. With competing risks, only true censoring is censoring: patients with a competing event are not censored (<code>Surv(time, status == “censored”)</code>, not <code>status != cause</code>). voipred predicts from the model the probability of remaining uncensored just before each patient’s own time and at the horizon, in the same way as it predicts risks from a model in <code><a href="../man/nb_val.html">nb_val()</a></code>: through <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> (e.g. <code>coxph</code> with <code>x = TRUE</code>, <code><a href="https://rdrr.io/pkg/rms/man/cph.html">rms::cph</a></code>, <code>survreg</code>, <code>flexsurvreg</code>, <code>ranger</code>, <code>randomForestSRC</code>, a Kaplan-Meier <code>prodlim</code> fit), or voipred’s own code for models riskRegression cannot handle (<code>coxph</code> without <code>x = TRUE</code>, <code>aorsf</code>, <code>partykit</code> survival trees, <code>rstpm2::stpm2</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code> with <code>cox.ph()</code>). For any other model, give <code>predict_function</code> (or the weights, option 3). Where the model’s outcome can be read from its formula, voipred checks it against <code>data</code>: it stops if the model was fitted to the event (for competing risks: to the cause of interest, to another cause or to all events together), and warns if the check is not possible or if the model was fitted to a different number of patients than <code>data</code> has.</p>
 <p><strong>3. Weights</strong> (<code style="white-space: pre;">weight_event =</code>, <code style="white-space: pre;">weight_horizon =</code>): one value per row of <code>data</code>, the inverse probabilities of remaining uncensored just before each patient’s own time and at the horizon, i.e.&nbsp;<span class="math inline">\(1/\hat G(T_i- \mid X_i)\)</span> and <span class="math inline">\(1/\hat G(\tau \mid X_i)\)</span>. Only the weights of patients with an event by the horizon (<code>weight_event</code>; including competing events) and of patients event-free at the horizon (<code>weight_horizon</code>) are used. They must be <strong>unstabilized</strong>: stabilized weights bias this estimator.</p>
-<p><strong>Flexible censoring models.</strong> A flexible model (e.g.&nbsp;a forest) fitted and evaluated on the same patients overfits their censoring times, and its weights are biased. Use cross-fitting: split <code>data</code> into folds, fit the censoring model on all folds but one, predict the censoring probabilities for the held-out fold, and give the resulting weights through option 3 (in <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> only: see "Uncertainty").</p>
+<p><strong>Flexible censoring models.</strong> A flexible model (e.g.&nbsp;a forest) fitted and evaluated on the same patients overfits their censoring times, and its weights are biased. Use cross-fitting: split <code>data</code> into folds, fit the censoring model on all folds but one, predict the censoring probabilities for the held-out fold, and give the resulting weights through option 3 (in <code><a href="../man/nb_val.html">nb_val()</a></code> only: see "Uncertainty").</p>
 <p><strong>Truncation.</strong> By default, censoring probabilities below <code>min_prob = 0.02</code> (options 1 and 2), or weights above <code>1 / min_prob = 50</code> (option 3), are truncated, with a warning saying how many of the used ones were. With <code>min_prob = NULL</code> there is no truncation: voipred then warns when some used probabilities are below 0.01 (weights above 100), a sign of near-violations of positivity, and stops if a probability is exactly 0.</p>
-<p><strong>Uncertainty (value of information).</strong> The censoring model is estimated from the validation data, so its uncertainty is part of the uncertainty about the net benefit. The value-of-information functions (<code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>, <code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code>) therefore refit the censoring model in every draw of the Bayesian bootstrap, with that draw’s weights as case weights, and recompute the censoring weights from it. The refit is done:</p>
+<p><strong>Uncertainty (value of information).</strong> The censoring model is estimated from the validation data, so its uncertainty is part of the uncertainty about the net benefit. The value-of-information functions (<code><a href="../man/evpi.html">evpi()</a></code>, <code><a href="../man/evsi.html">evsi()</a></code>) therefore refit the censoring model in every draw of the Bayesian bootstrap, with that draw’s weights as case weights, and recompute the censoring weights from it. The refit is done:</p>
 <ul>
 <li>
 <p>for option 1, automatically (voipred’s own Cox model);</p>
@@ -591,12 +699,12 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
 <p>otherwise it stops and asks for <code>refit_function</code>: other models take weights under other names or with another meaning (e.g.&nbsp;<code>ranger</code>’s <code>case.weights</code> are sampling probabilities), so voipred does not guess.</p>
 </li>
 </ul>
-<p>Patients with a weight of 0 in a draw are left out of the refit. Given weights (option 3) cannot be refitted, so they can be used in <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> but not in the value-of-information functions. <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code> itself always uses the model as given.</p>
+<p>Patients with a weight of 0 in a draw are left out of the refit. Given weights (option 3) cannot be refitted, so they can be used in <code><a href="../man/nb_val.html">nb_val()</a></code> but not in the value-of-information functions. <code><a href="../man/nb_val.html">nb_val()</a></code> itself always uses the model as given.</p>
 </section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>An object of class <code>cipcw_control</code>.</p>
 </section><section id="examples" class="level3"><h3 class="anchored" data-anchor-id="examples">Examples</h3>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st">"voipred"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://amirfarahmand0.github.io/voipred/">"voipred"</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="va">rott</span> <span class="op">&lt;-</span> <span class="va">rotterdam</span></span>
@@ -610,12 +718,12 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
 <span><span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">sf</span>, times <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">$</span><span class="va">surv</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="co"># usually only the covariates of the censoring are needed (no cipcw_control())</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
+<span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
 <span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
 <span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       cipcw <span class="op">=</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>       cipcw <span class="op">=</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring cIPCW (coxph), prior improper Beta(0, 0)
 
@@ -624,13 +732,13 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
        0.2    p5   0.0340 0.3482       0  -0.3142         -1.257
        0.3    p5   0.0159 0.2550       0  -0.2391         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the same covariates, truncated at 0.05 instead of 0.02</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the same covariates, truncated at 0.05 instead of 0.02</span></span>
+<span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
 <span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
 <span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       cipcw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span><span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>, min_prob <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>       cipcw <span class="op">=</span> <span class="fu"><a href="../man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span><span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>, min_prob <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring cIPCW (coxph), prior improper Beta(0, 0)
 
@@ -639,16 +747,16 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
        0.2    p5   0.0340 0.3482       0  -0.3142         -1.257
        0.3    p5   0.0159 0.2550       0  -0.2391         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># your own censoring model: fitted on the validation data, censoring as the</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># your own censoring model: fitted on the validation data, censoring as the</span></span>
 <span><span class="co"># event, here without truncation</span></span>
 <span><span class="va">cens_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
 <span>                  data <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
+<span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
 <span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
 <span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>       cipcw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">cens_fit</span>, min_prob <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>       cipcw <span class="op">=</span> <span class="fu"><a href="../man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">cens_fit</span>, min_prob <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.9%, censoring cIPCW (coxph), prior improper Beta(0, 0)
 
@@ -657,17 +765,17 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
        0.2    p5   0.0340 0.3482       0  -0.3142         -1.257
        0.3    p5   0.0159 0.2550       0  -0.2391         -0.558</code></pre>
 </div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># a flexible censoring model: a random survival forest (ranger), fitted on</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># a flexible censoring model: a random survival forest (ranger), fitted on</span></span>
 <span><span class="co"># the validation data with the censored patients as the events</span></span>
 <span><span class="va">df_val_survival</span><span class="op">$</span><span class="va">censored</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">-</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">death</span></span>
 <span><span class="va">cens_forest</span> <span class="op">&lt;-</span> <span class="fu">ranger</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ranger/man/ranger.html">ranger</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">censored</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">size</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
 <span>                              data <span class="op">=</span> <span class="va">df_val_survival</span>, num.trees <span class="op">=</span> <span class="fl">200</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">res_forest</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
+<span><span class="va">res_forest</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>                     predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
 <span>                     outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
 <span>                     horizon <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>                     thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
-<span>                     cipcw <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span></span>
+<span>                     cipcw <span class="op">=</span> <span class="fu"><a href="../man/cipcw_control.html">cipcw_control</a></span><span class="op">(</span></span>
 <span>                       model <span class="op">=</span> <span class="va">cens_forest</span>,</span>
 <span>                       <span class="co"># how to refit it in each draw of the value-of-information</span></span>
 <span>                       <span class="co"># functions, with the draw's case weights</span></span>
@@ -675,7 +783,7 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
 <span>                         <span class="fu">ranger</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ranger/man/ranger.html">ranger</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">censored</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">size</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
 <span>                                        data <span class="op">=</span> <span class="va">data</span>, case.weights <span class="op">=</span> <span class="va">weights</span>,</span>
 <span>                                        num.trees <span class="op">=</span> <span class="fl">200</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">res_forest</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="va">res_forest</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Net benefit of p5: survival, horizon 5, n = 1482, risk by horizon 47.8%, censoring cIPCW (ranger), prior improper Beta(0, 0)
 
@@ -684,9 +792,9 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
        0.2    p5   0.0340 0.3472       0  -0.3132         -1.253
        0.3    p5   0.0159 0.2540       0  -0.2381         -0.556</code></pre>
 </div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the forest is refitted in every draw, so this takes a while</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the forest is refitted in every draw, so this takes a while</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res_forest</span>, n_sim <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res_forest</span>, n_sim <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVPI: p5, Treat All, Treat None; survival, horizon 5, n = 1482, risk by horizon 47.8%, censoring cIPCW (ranger), prior improper Beta(0, 0), 20 Bayesian bootstrap draws
 
@@ -703,15 +811,50 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -763,13 +906,14 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -789,7 +933,8 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -798,8 +943,69 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -813,6 +1019,7 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -975,44 +1182,54 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1110,9 +1327,11 @@ Option 2, optional: a <code style="white-space: pre;">function(data, weights)</c
       }
     }
   });
-  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
-      <a href="../man/c.voipred_nb.html" class="pagination-link" aria-label="c.voipred_nb">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">c.voipred_nb</span>
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="../man/calc_NB_moments.html" class="pagination-link" aria-label="calc_NB_moments">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">calc_NB_moments</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

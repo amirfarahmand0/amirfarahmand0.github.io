@@ -2,82 +2,122 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://amirfarahmand0.github.io/voipred/CITATION.html</loc>
-    <lastmod>2026-12-09T14:56:58.240Z</lastmod>
+    <lastmod>2026-12-26T14:33:25.552Z</lastmod>
   </url>
   <url>
-    <loc>https://amirfarahmand0.github.io/voipred/vignettes/voipred.html</loc>
-    <lastmod>2026-12-09T14:56:59.229Z</lastmod>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/reporting.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
   </url>
   <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_p_useful.html</loc>
-    <lastmod>2026-12-09T14:56:59.046Z</lastmod>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/survival.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
   </url>
   <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_evsi.html</loc>
-    <lastmod>2026-12-09T14:56:58.890Z</lastmod>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/value-of-information.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
   </url>
   <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_nb.html</loc>
-    <lastmod>2026-12-09T14:56:58.969Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_evpi.html</loc>
-    <lastmod>2026-12-09T14:56:58.849Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/nb_val.html</loc>
-    <lastmod>2026-12-09T14:56:58.801Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/c.voipred_nb.html</loc>
-    <lastmod>2026-12-09T14:56:58.313Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/k_value.html</loc>
-    <lastmod>2026-12-09T14:56:58.587Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_p_best.html</loc>
-    <lastmod>2026-12-09T14:56:59.009Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/evpi.html</loc>
-    <lastmod>2026-12-09T14:56:58.455Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/gusto.html</loc>
-    <lastmod>2026-12-09T14:56:58.541Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/evsi.html</loc>
-    <lastmod>2026-12-09T14:56:58.504Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/summary.voipred_nb.html</loc>
-    <lastmod>2026-12-09T14:56:59.116Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/summary.voipred_voi.html</loc>
-    <lastmod>2026-12-09T14:56:59.180Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/cipcw_control.html</loc>
-    <lastmod>2026-12-09T14:56:58.376Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/nb_priors.html</loc>
-    <lastmod>2026-12-09T14:56:58.667Z</lastmod>
-  </url>
-  <url>
-    <loc>https://amirfarahmand0.github.io/voipred/man/nb_informative.html</loc>
-    <lastmod>2026-12-09T14:56:58.626Z</lastmod>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/choosing-priors.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
   </url>
   <url>
     <loc>https://amirfarahmand0.github.io/voipred/home.html</loc>
-    <lastmod>2026-12-09T14:56:59.243Z</lastmod>
+    <lastmod>2026-12-26T14:33:29.530Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/nb_informative.html</loc>
+    <lastmod>2026-12-26T14:33:27.786Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_evsi.html</loc>
+    <lastmod>2026-12-26T14:33:28.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_nb.html</loc>
+    <lastmod>2026-12-26T14:33:28.657Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_evpi.html</loc>
+    <lastmod>2026-12-26T14:33:28.271Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/mu_max_trunc_bvn.html</loc>
+    <lastmod>2026-12-26T14:33:27.600Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/summary.voipred_nb.html</loc>
+    <lastmod>2026-12-26T14:33:29.269Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/calc_NB_moments.html</loc>
+    <lastmod>2026-12-26T14:33:26.354Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/k_value.html</loc>
+    <lastmod>2026-12-26T14:33:27.404Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_p_best.html</loc>
+    <lastmod>2026-12-26T14:33:28.830Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/evpi.html</loc>
+    <lastmod>2026-12-26T14:33:26.758Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/gusto.html</loc>
+    <lastmod>2026-12-26T14:33:27.365Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/evsi.html</loc>
+    <lastmod>2026-12-26T14:33:27.197Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/c.voipred_nb.html</loc>
+    <lastmod>2026-12-26T14:33:25.634Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/nb_val.html</loc>
+    <lastmod>2026-12-26T14:33:28.081Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/summary.voipred_voi.html</loc>
+    <lastmod>2026-12-26T14:33:29.463Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/cipcw_control.html</loc>
+    <lastmod>2026-12-26T14:33:26.572Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/nb_priors.html</loc>
+    <lastmod>2026-12-26T14:33:27.955Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/evpi_val.html</loc>
+    <lastmod>2026-12-26T14:33:27.014Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/man/plot.voipred_p_useful.html</loc>
+    <lastmod>2026-12-26T14:33:29.033Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/subgroups.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/net-benefit.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/voipred.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
+  </url>
+  <url>
+    <loc>https://amirfarahmand0.github.io/voipred/vignettes/priors.html</loc>
+    <lastmod>2026-12-26T14:33:29.517Z</lastmod>
   </url>
   <url>
     <loc>https://amirfarahmand0.github.io/voipred/index.html</loc>
-    <lastmod>2026-12-09T14:56:58.212Z</lastmod>
+    <lastmod>2026-12-26T14:33:25.519Z</lastmod>
   </url>
 </urlset>

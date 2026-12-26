@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta charset="UTF-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.11.10">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>summary.voipred_voi – voipred</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -62,20 +68,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../CITATION.html" rel="next">
 <link href="../man/summary.voipred_nb.html" rel="prev">
+<link href="../man/figures/logo.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-91d7da1476328ce26b10d97735d7b180.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7d64dc365dbc021eb6d1c3d79e0538a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-ed302daf9606b8a8e678ffa1051b6720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4f9e4a8959d79525b5c19c97846a1d7d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ed302daf9606b8a8e678ffa1051b6720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -101,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -112,7 +120,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -128,7 +136,7 @@ window.Quarto = {
 };
 </script>
 </head>
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -151,6 +159,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,13 +189,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -280,6 +295,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -293,22 +309,58 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../man/figures/logo.png" alt="voipred logo" class="navbar-logo light-content"><img src="../man/figures/logo.png" alt="voipred logo" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">voipred</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
 <li class="nav-item">
     <a class="nav-link active" href="../vignettes/voipred.html" aria-current="page"> 
-<span class="menu-text">Tutorial</span></a>
+<span class="menu-text">Get started</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-articles" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Articles</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-articles">
+<li>
+    <a class="dropdown-item" href="../vignettes/net-benefit.html">
+ <span class="dropdown-text">Net benefit and decision curves</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/value-of-information.html">
+ <span class="dropdown-text">Value of information</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/priors.html">
+ <span class="dropdown-text">Prior information</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/choosing-priors.html">
+ <span class="dropdown-text">Choosing a prior</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/survival.html">
+ <span class="dropdown-text">Survival and competing risks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/subgroups.html">
+ <span class="dropdown-text">Subgroups</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../vignettes/reporting.html">
+ <span class="dropdown-text">Plots, tables and reporting</span></a>
+  </li>  
+    </ul>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="../man/nb_val.html"> 
 <span class="menu-text">Reference</span></a>
@@ -323,20 +375,21 @@ window.Quarto = {
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/summary.voipred_voi.html">summary.voipred_voi</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/summary.voipred_voi.html">summary.voipred_voi</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
@@ -346,34 +399,77 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Articles</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tutorial</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../vignettes/voipred.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to voipred</span></a>
+ <span class="menu-text">Get started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/net-benefit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Net benefit and decision curves</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/value-of-information.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Value of information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/priors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prior information</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/survival.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survival and competing risks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/subgroups.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subgroups</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../vignettes/reporting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plots, tables and reporting</span></a>
   </div>
 </li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Advanced</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show"></ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../man/c.voipred_nb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">c.voipred_nb</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/calc_NB_moments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">calc_NB_moments</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -386,6 +482,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/evpi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">evpi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/evpi_val.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">evpi_val</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -404,6 +506,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../man/k_value.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">k_value</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../man/mu_max_trunc_bvn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">mu_max_trunc_bvn</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -479,12 +587,12 @@ window.Quarto = {
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
 <li>
 <a href="#summarise-value-of-information-results" id="toc-summarise-value-of-information-results" class="nav-link active" data-scroll-target="#summarise-value-of-information-results">Summarise value-of-information results</a>
-  <ul>
+  <ul class="collapse">
 <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
   <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
@@ -497,21 +605,21 @@ window.Quarto = {
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/summary.voipred_voi.html">summary.voipred_voi</a></li></ol></nav></header><section id="summarise-value-of-information-results" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="summarise-value-of-information-results">Summarise value-of-information results</h2>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/c.voipred_nb.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/summary.voipred_voi.html">summary.voipred_voi</a></li></ol></nav></header><section id="summarise-value-of-information-results" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="summarise-value-of-information-results">Summarise value-of-information results</h2>
 <section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
 <p><code><a href="https://rdrr.io/r/base/print.html">print()</a></code> shows the results at the first thresholds; <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> gives the main findings in words, and a table:</p>
 <ul>
 <li>
-<p>EVPI (<code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>, <code>e</code>): where EVPI is positive and where it is largest, and EVPI and relative EVPI at each threshold;</p>
+<p>EVPI (<code><a href="../man/evpi.html">evpi()</a></code>, <code>e</code>): where EVPI is positive and where it is largest, and EVPI and relative EVPI at each threshold;</p>
 </li>
 <li>
-<p>P(useful) (<code>e$p_useful</code>, from <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>): for each model, the thresholds where P(useful) is above 0.95, between 0.5 and 0.95, and below 0.5, and P(useful) at each threshold;</p>
+<p>P(useful) (<code>e$p_useful</code>, from <code><a href="../man/evpi.html">evpi()</a></code>): for each model, the thresholds where P(useful) is above 0.95, between 0.5 and 0.95, and below 0.5, and P(useful) at each threshold;</p>
 </li>
 <li>
-<p>P(best) (<code>e$p_best</code>, from <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>): the most likely best strategy along the thresholds, and at each threshold that strategy and its P(best) (<code><a href="https://rdrr.io/r/base/print.html">print()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> have P(best) of every strategy);</p>
+<p>P(best) (<code>e$p_best</code>, from <code><a href="../man/evpi.html">evpi()</a></code>): the most likely best strategy along the thresholds, and at each threshold that strategy and its P(best) (<code><a href="https://rdrr.io/r/base/print.html">print()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> have P(best) of every strategy);</p>
 </li>
 <li>
-<p>EVSI (<code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code>): the share of EVPI that a future study of each size recovers at the threshold with the largest EVPI, and at each threshold EVSI, EVPI and that share (<code>EVSI_share</code>, EVSI / EVPI, printed in percent; <code>NA</code>, printed "-", where EVPI is 0).</p>
+<p>EVSI (<code><a href="../man/evsi.html">evsi()</a></code>): the share of EVPI that a future study of each size recovers at the threshold with the largest EVPI, and at each threshold EVSI, EVPI and that share (<code>EVSI_share</code>, EVSI / EVPI, printed in percent; <code>NA</code>, printed "-", where EVPI is 0).</p>
 </li>
 </ul></section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">## S3 method for class 'voipred_evpi'
@@ -590,7 +698,7 @@ as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 </code></pre>
 </section><section id="arguments" class="level3"><h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
-<table>
+<table role="presentation">
 <tbody><tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
 <code id="n">n</code>
@@ -612,7 +720,7 @@ Scale of EVPI and EVSI: the number of patients they are expressed per. Default 1
 <code id="unit">unit</code>
 </td>
 <td>
-The unit of EVPI and EVSI: <code>“tp”</code> (default), net true positives, the unit of net benefit; or <code>“fp_avoided”</code>, net false positives avoided, i.e.&nbsp;divided by the threshold odds <span class="math inline">\(t/(1-t)\)</span> (as the gain of a model over treat all is converted into net false positives avoided; not defined at a threshold of 0). The header (and the y axis) says so; <code>as.data.frame(unit = “fp_avoided”)</code> adds the converted columns (<code>EVPI_FP_avoided</code>, <code>EVSI_FP_avoided</code>, named like <code>net_FP_avoided</code> of <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>) to the per-patient ones.
+The unit of EVPI and EVSI: <code>“tp”</code> (default), net true positives, the unit of net benefit; or <code>“fp_avoided”</code>, net false positives avoided, i.e.&nbsp;divided by the threshold odds <span class="math inline">\(t/(1-t)\)</span> (as the gain of a model over treat all is converted into net false positives avoided; not defined at a threshold of 0). The header (and the y axis) says so; <code>as.data.frame(unit = “fp_avoided”)</code> adds the converted columns (<code>EVPI_FP_avoided</code>, <code>EVSI_FP_avoided</code>, named like <code>net_FP_avoided</code> of <code><a href="../man/nb_val.html">nb_val()</a></code>) to the per-patient ones.
 </td>
 </tr>
 <tr>
@@ -628,7 +736,7 @@ Not used: an argument that the method does not have is an error.
 <code id="object">object</code>, <code id="x">x</code>
 </td>
 <td>
-A result of <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code> or <code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code>, or the P(useful) or P(best) of a result <code>e</code> of <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code> (<code>e$p_useful</code>, <code>e$p_best</code>).
+A result of <code><a href="../man/evpi.html">evpi()</a></code> or <code><a href="../man/evsi.html">evsi()</a></code>, or the P(useful) or P(best) of a result <code>e</code> of <code><a href="../man/evpi.html">evpi()</a></code> (<code>e$p_useful</code>, <code>e$p_best</code>).
 </td>
 </tr>
 <tr>
@@ -652,15 +760,15 @@ Not used (as in <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.dat
 <code id="what">what</code>
 </td>
 <td>
-For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> of a result of <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>, which table: <code>“EVPI”</code> (default: <code>ENB_current</code>, <code>ENB_perfect</code>, <code>EVPI</code>, <code>rEVPI</code> at each threshold), <code>“ENB”</code> (the expected net benefit of every strategy, columns <code>threshold</code>, <code>strategy</code>, <code>ENB</code>; also <code>e$ENB</code>), <code>“p_useful”</code> or <code>“p_best”</code> (the same as <code>as.data.frame(e$p_useful)</code> and <code>as.data.frame(e$p_best)</code>). With subgroups, every table has the whole sample and each subgroup.
+For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> of a result of <code><a href="../man/evpi.html">evpi()</a></code>, which table: <code>“EVPI”</code> (default: <code>ENB_current</code>, <code>ENB_perfect</code>, <code>EVPI</code>, <code>rEVPI</code> at each threshold), <code>“ENB”</code> (the expected net benefit of every strategy, columns <code>threshold</code>, <code>strategy</code>, <code>ENB</code>; also <code>e$ENB</code>), <code>“p_useful”</code> or <code>“p_best”</code> (the same as <code>as.data.frame(e$p_useful)</code> and <code>as.data.frame(e$p_best)</code>). With subgroups, every table has the whole sample and each subgroup.
 </td>
 </tr>
 </tbody></table></section><section id="details" class="level3"><h3 class="anchored" data-anchor-id="details">Details</h3>
 <p><code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> returns the full results (the <code>estimates</code>).</p>
-<p><strong>One layout.</strong> The methods of every result of voipred work in the same way (also those of <code><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val()</a></code>, see <code>summary.voipred_nb()</code>):</p>
+<p><strong>One layout.</strong> The methods of every result of voipred work in the same way (also those of <code><a href="../man/nb_val.html">nb_val()</a></code>, see <code>summary.voipred_nb()</code>):</p>
 <ul>
 <li>
-<p>the tables have one row per threshold, or per threshold and model (P(useful)), strategy (P(best), <code>ENB</code>) or future sample size (<code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code>), in a column of that name, with the values in columns of fixed names (<code>EVPI</code>, <code>rEVPI</code>, <code>p_useful</code>, <code>p_best</code>, <code>EVSI</code>, <code>ENB</code>). With subgroups, <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> has the columns <code>subgroup</code> (<code>“All”</code> for the whole sample) and <code>n</code> (its number of patients) after <code>threshold</code>;</p>
+<p>the tables have one row per threshold, or per threshold and model (P(useful)), strategy (P(best), <code>ENB</code>) or future sample size (<code><a href="../man/evsi.html">evsi()</a></code>), in a column of that name, with the values in columns of fixed names (<code>EVPI</code>, <code>rEVPI</code>, <code>p_useful</code>, <code>p_best</code>, <code>EVSI</code>, <code>ENB</code>). With subgroups, <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> has the columns <code>subgroup</code> (<code>“All”</code> for the whole sample) and <code>n</code> (its number of patients) after <code>threshold</code>;</p>
 </li>
 <li>
 <p><code><a href="https://rdrr.io/r/base/print.html">print()</a></code> and <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> sort the rows by threshold and print the first <code>n</code> thresholds; the line under the table says how many more there are;</p>
@@ -675,12 +783,12 @@ For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a
 <p>an argument that a method does not have is an error (e.g.&nbsp;<code>per</code> for P(useful), a probability), not silently ignored.</p>
 </li>
 </ul></section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
-<p><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>: an object of class <code style="white-space: pre;">summary.&lt;class&gt;</code>, a list with <code>header</code>, <code>lines</code>, <code>table</code>, <code>subgroups</code> and <code>all_rows</code> (see "One layout"), printed as shown. <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code>: the <code>estimates</code> data frame (see <code>what</code> for the other tables of <code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>).</p>
+<p><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>: an object of class <code style="white-space: pre;">summary.&lt;class&gt;</code>, a list with <code>header</code>, <code>lines</code>, <code>table</code>, <code>subgroups</code> and <code>all_rows</code> (see "One layout"), printed as shown. <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code>: the <code>estimates</code> data frame (see <code>what</code> for the other tables of <code><a href="../man/evpi.html">evpi()</a></code>).</p>
 </section><section id="see-also" class="level3"><h3 class="anchored" data-anchor-id="see-also">See Also</h3>
-<p><code><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi()</a></code>, <code><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi()</a></code></p>
+<p><code><a href="../man/evpi.html">evpi()</a></code>, <code><a href="../man/evsi.html">evsi()</a></code></p>
 </section><section id="examples" class="level3"><h3 class="anchored" data-anchor-id="examples">Examples</h3>
 <div class="cell">
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st">"voipred"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://amirfarahmand0.github.io/voipred/">"voipred"</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">df_dev_binary</span> <span class="op">&lt;-</span> <span class="va">gusto</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5000</span>, <span class="op">]</span></span>
 <span><span class="va">df_val_binary</span> <span class="op">&lt;-</span> <span class="va">gusto</span><span class="op">[</span><span class="fl">5001</span><span class="op">:</span><span class="fl">5500</span>, <span class="op">]</span></span>
@@ -690,19 +798,19 @@ For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a
 <span><span class="va">fit2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">day30</span> <span class="op">~</span> <span class="va">age</span>, family <span class="op">=</span> <span class="va">binomial</span>, data <span class="op">=</span> <span class="va">df_dev_binary</span><span class="op">)</span></span>
 <span><span class="va">df_val_binary</span><span class="op">$</span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">fit2</span>, newdata <span class="op">=</span> <span class="va">df_val_binary</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
 <span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.3</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
-<span><span class="va">res1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
+<span><span class="va">res1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
 <span>               predicted_risk <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p1</span>,</span>
 <span>               outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
 <span>               thresholds <span class="op">=</span> <span class="va">z</span>,</span>
 <span>               label <span class="op">=</span> <span class="st">"Full"</span><span class="op">)</span></span>
-<span><span class="va">res2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
+<span><span class="va">res2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span>,</span>
 <span>               predicted_risk <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">$</span><span class="va">p2</span>,</span>
 <span>               outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
 <span>               thresholds <span class="op">=</span> <span class="va">z</span>,</span>
 <span>               label <span class="op">=</span> <span class="st">"Age only"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/voipred/man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res1</span>, <span class="va">res2</span><span class="op">)</span></span>
-<span><span class="va">e</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res1</span>, <span class="va">res2</span><span class="op">)</span></span>
+<span><span class="va">e</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 
@@ -720,7 +828,7 @@ For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a
 # 20 more thresholds; use summary() or as.data.frame()
 # From the same draws: P(useful) in $p_useful, P(best) in $p_best</code></pre>
 </div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 EVPI &gt; 0 at 0.01-0.04; largest 0.0009783 at 0.01
@@ -738,7 +846,7 @@ EVPI &gt; 0 at 0.01-0.04; largest 0.0009783 at 0.01
       0.10 0.0000000   Inf
 # 20 more thresholds; summary(x, thresholds = ) to choose</code></pre>
 </div>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">p_useful</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">p_useful</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P(useful): Full, Age only; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 Thresholds where the probability that the model is useful is:
@@ -768,7 +876,7 @@ Thresholds where the probability that the model is useful is:
       0.10 Age only    0.015
 # 20 more thresholds; summary(x, thresholds = ) to choose</code></pre>
 </div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">p_best</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">$</span><span class="va">p_best</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>P(best): Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 Most likely best: Full 0.01-0.03, Age only 0.04-0.30
@@ -786,8 +894,8 @@ Most likely best: Full 0.01-0.03, Age only 0.04-0.30
       0.10 Age only  0.500
 # 20 more thresholds; summary(x, thresholds = ) to choose</code></pre>
 </div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/voipred/man/evsi.html">evsi</a></span><span class="op">(</span><span class="va">res1</span>, <span class="va">res2</span>, future_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1000</span>, <span class="fl">2000</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="../man/evsi.html">evsi</a></span><span class="op">(</span><span class="va">res1</span>, <span class="va">res2</span>, future_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">1000</span>, <span class="fl">2000</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVSI: Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), 1000 posterior draws
 Before the future study (as for EVPI): prior improper Beta(0, 0), updated with the validation data (n = 500)
@@ -834,15 +942,50 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -894,13 +1037,14 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -920,7 +1064,8 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -929,8 +1074,69 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -944,6 +1150,7 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1106,44 +1313,54 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1241,7 +1458,9 @@ EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 
       }
     }
   });
-  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="../man/summary.voipred_nb.html" class="pagination-link" aria-label="summary.voipred_nb">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">summary.voipred_nb</span>
       </a>          
