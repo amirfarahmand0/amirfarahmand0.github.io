@@ -536,7 +536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Decision curve with EVPI under it</span></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(res, <span class="at">evpi =</span> e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><img src="man/figures/README-usage.png" width="640" alt="Decision curve of the two models with the EVPI curve under it"></p>
-<p><code>summary(res)</code> and <code>summary(e)</code> print the numbers, and <code>as.data.frame()</code> returns them for your own tables. <code>evsi(res, future_n = 1000)</code> gives the expected value of a further validation study with 1,000 patients. <a href="./vignettes/voipred.html">Get started</a> walks through the same example step by step.</p>
+<p><code>summary(res)</code> and <code>summary(e)</code> print the numbers, and <code>as.data.frame()</code> returns them for your own tables. <code>evsi(res, future_n = 1000)</code> gives the expected value of a further validation study with 1,000 patients. <code>evpi()</code> gives a warning here, because 500 patients are too few to trust the zeros at the lowest thresholds. <a href="./vignettes/voipred.html">Get started</a> walks through the same example step by step.</p>
 </section>
 <section id="tutorial" class="level2">
 <h2 class="anchored" data-anchor-id="tutorial">Tutorial</h2>

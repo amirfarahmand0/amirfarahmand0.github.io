@@ -537,7 +537,7 @@ The two shape parameters <span class="math inline">\((a, b)\)</span> of each Bet
 <p><code><a href="../man/nb_informative.html">nb_informative()</a></code>: the informative prior of bayesDCA, whose sensitivity and specificity priors change with the threshold; for small effective sample sizes (see its help page).</p>
 </li>
 </ul>
-<p>All these priors except <code><a href="../man/nb_informative.html">nb_informative()</a></code> are the same at every threshold. For a binary outcome, the result of <code><a href="../man/nb_val.html">nb_val()</a></code> holds the prior shapes used at each of its thresholds (<code>prior_shapes</code>).</p>
+<p>All these priors except <code><a href="../man/nb_informative.html">nb_informative()</a></code> are the same at every threshold. With a known <code>prevalence</code> in <code><a href="../man/nb_val.html">nb_val()</a></code> (case-control data), the prevalence has no prior and only the other two are used. For a binary outcome, the result of <code><a href="../man/nb_val.html">nb_val()</a></code> holds the prior shapes used at each of its thresholds (<code>prior_shapes</code>).</p>
 <p>With the improper prior, a posterior is degenerate where a count is 0 (e.g. no patient with the event is left untreated at a threshold): it is then the observed proportion, as in the usual net benefit.</p>
 </section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>A prior, an object of class <code>nb_prior</code>.</p>

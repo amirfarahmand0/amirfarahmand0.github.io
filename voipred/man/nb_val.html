@@ -507,6 +507,7 @@ window.Quarto = {
   cause = NULL,
   cipcw = NULL,
   weights = NULL,
+  prevalence = NULL,
   prior = nb_improper(),
   predict_function = NULL,
   label = NULL,
@@ -606,6 +607,14 @@ Optional case weights, one non-negative number per row of <code>data</code> (wit
 </tr>
 <tr>
 <td style="white-space: collapse; font-family: monospace; vertical-align: top">
+<code id="prevalence">prevalence</code>
+</td>
+<td>
+Optional, for a binary outcome in a case-control study: the known prevalence of the outcome in the population, a number between 0 and 1, e.g.&nbsp;<code>0.05</code>. Default <code>NULL</code>: the prevalence is estimated from <code>data</code>. See "Case-control data". Not together with <code>weights</code>.
+</td>
+</tr>
+<tr>
+<td style="white-space: collapse; font-family: monospace; vertical-align: top">
 <code id="prior">prior</code>
 </td>
 <td>
@@ -683,6 +692,30 @@ Number of draws for <code>interval</code>. Default 1000.
 <p><strong>Competing risks</strong> (<code>Surv(time, status)</code> with a factor status whose first level is censoring). The event is <code>cause</code> (default: the first event level) by the horizon; a patient with a competing event by the horizon counts as not having the event (<span class="math inline">\(D = 0\)</span>). The model must predict the cumulative incidence of that cause; for competing risks only true censoring is censoring.</p>
 <p>A predicted risk of exactly 0 is never treated, as in dcurves.</p>
 <p><strong>Prior.</strong> <code><a href="../man/nb_val.html">nb_val()</a></code> works in a Bayesian framework, which the value-of-information functions (<code><a href="../man/evpi.html">evpi()</a></code>, with P(useful) and P(best), and <code><a href="../man/evsi.html">evsi()</a></code>) use to represent the uncertainty of the net benefit. By default it uses no prior information: with the improper prior <code><a href="../man/nb_priors.html">nb_improper()</a></code> (Beta(0, 0)) only the data are used, and the net benefit is exactly the usual one, <span class="math inline">\(TP/n - FP/n \cdot z/(1-z)\)</span>. For a binary outcome, prior information can be added with another prior (<code><a href="../man/nb_priors.html">nb_uniform()</a></code>, <code><a href="../man/nb_priors.html">nb_jeffreys()</a></code>, your own with <code><a href="../man/nb_priors.html">nb_beta()</a></code>, or bayesDCA’s threshold-varying informative prior <code><a href="../man/nb_informative.html">nb_informative()</a></code>; see nb_priors): the prevalence <span class="math inline">\(\pi\)</span> and, at each threshold, the sensitivity <span class="math inline">\(Se\)</span> and specificity <span class="math inline">\(Sp\)</span> of the model then have Beta priors, updated with the validation data (as in bayesDCA), and the net benefit columns are the posterior means, <span class="math inline">\(E[\pi] E[Se] - (1 - E[\pi])(1 - E[Sp]) z/(1-z)\)</span> and <span class="math inline">\(E[\pi] - (1 - E[\pi]) z/(1-z)\)</span>. Survival and competing-risks outcomes use only the improper prior: their net benefit is the usual Kaplan-Meier, Aalen-Johansen or cIPCW estimate.</p>
+<p><strong>Case-control data.</strong> In a case-control study the investigators decide how many patients with and without the event are included, so the share of events in <code>data</code> is not the prevalence, and the usual net benefit is wrong. With <code>prevalence</code>, the known prevalence <span class="math inline">\(\rho\)</span> in the population where the model would be used, only the sensitivity and the specificity are estimated from <code>data</code> and</p>
+<p style="text-align: center;">
+</p>
+<p><span class="math inline">\(NB_{model}(z) = \rho \, \widehat{Se}(z) - (1 - \rho) \, \{1 - \widehat{Sp}(z)\} \, \frac{z}{1-z},\)</span></p>
+<p>as in <code>dcurves::dca(prevalence = )</code>. It applies to everything that is computed from the result:</p>
+<ul>
+<li>
+<p>the prevalence is the same in every draw of <code><a href="../man/evpi.html">evpi()</a></code> and <code><a href="../man/evsi.html">evsi()</a></code> and of the credible intervals, so they show the uncertainty of the sensitivity and specificity only. If the prevalence is not known well, repeat the analysis with a few plausible values;</p>
+</li>
+<li>
+<p>priors on the sensitivity and specificity work as usual. The prevalence has no prior;</p>
+</li>
+<li>
+<p>the future study of <code><a href="../man/evsi.html">evsi()</a></code> is a case-control study with the same share of events as <code>data</code>;</p>
+</li>
+<li>
+<p>with <code>subgroup</code>, the prevalence and the size of each subgroup in the population follow from <code>prevalence</code> and from the shares of the patients with and without the event who are in the subgroup (Bayes’ rule). This assumes that the cases and the controls are random samples. If they were matched on the subgroup variable, analyse each subgroup on its own with its own <code>prevalence</code>;</p>
+</li>
+<li>
+<p>the counts <code>TP</code>, <code>FP</code>, <code>FN</code> and <code>TN</code> are those of <code>data</code>.</p>
+</li>
+</ul>
+<p>The predicted risks are used as they are. A model that was developed on case-control data gives risks that are too high (or too low) for the population, and they must be corrected first.</p>
+<p><code>prevalence</code> is for binary outcomes. For a study with follow-up in which patients were sampled by their outcome (case-cohort, nested case-control), give <code>weights</code> instead: one over the probability that the patient was sampled.</p>
 <p><strong>Predicted risks.</strong> Validation needs only the predicted risks of the patients in <code>data</code>: give them with <code>predicted_risk</code>, a numeric vector with one risk per row of <code>data</code>, e.g.&nbsp;<code>predicted_risk = val$p</code>. The name of the column of <code>data</code> that holds them works too: <code>predicted_risk = “p”</code> is the same as <code>predicted_risk = val$p</code> when <code>data = val</code>. The model object is not needed, and the risks can come from anywhere (an R model, published coefficients, other software). The outcome alone decides the type of analysis (binary, survival or competing risks).</p>
 <p><strong>Several models.</strong> To compare models, give them in one call as a list, each element one model: a vector of risks, the name of a column of <code>data</code>, or a fitted model, mixed freely, e.g. <code>predicted_risk = list(Full = fit1, Age = “p_age”, Old = val$p_old)</code>. All are predicted for the same patients (the rows of <code>data</code>), and every other argument (outcome, thresholds, horizon, cause, <code>cipcw</code>, prior, weights) applies to all of them. (<code><a href="https://rdrr.io/r/base/c.html">c()</a></code> cannot hold several models: it joins vectors into one and takes fitted models apart, so voipred asks for <code><a href="https://rdrr.io/r/base/list.html">list()</a></code>.) The result is the same as computing each model separately and combining the results with c(), and the value-of-information functions draw the models jointly, so their correlation on the same patients is kept. With cIPCW, one censoring model (and one set of censoring weights) is used for all the models. To compare a different set of models, call <code><a href="../man/nb_val.html">nb_val()</a></code> with those models.</p>
 <p><strong>Labels.</strong> Each model is labelled, in printed output and plots, by the first of:</p>
@@ -708,13 +741,13 @@ Number of draws for <code>interval</code>. Default 1000.
 <p><strong>Predicting the risks from a model (optional).</strong> Instead of the risks, the fitted model can be given as <code>predicted_risk</code> (e.g. <code>nb_val(val, fit, “y”)</code>, or as an element of a list). voipred then predicts the risks of the patients in <code>data</code> from it, once, and every later step (the value-of-information functions, plots) reuses them: the probability of the event (binary), of the event by <code>horizon</code> (survival), or of <code>cause</code> by <code>horizon</code> (competing risks). There are two ways:</p>
 <ul>
 <li>
-<p><strong>By default</strong>, from the model alone. voipred keeps no list of models: it uses <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>type = “response”</code> or <code>type = “prob”</code>, or <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> (at <code>horizon</code>, and for <code>cause</code>), and its own prediction code only for models these get wrong. Checked in the tests against each package’s own predictions:</p>
+<p><strong>By default</strong>, from the model alone. voipred keeps no list of models: it uses <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>type = “response”</code> or <code>type = “prob”</code>, or <code><a href="https://rdrr.io/pkg/riskRegression/man/predictRisk.html">riskRegression::predictRisk()</a></code> (at <code>horizon</code>, and for <code>cause</code>), and its own prediction code for models these get wrong. The riskRegression package is optional. Some models need it (e.g.&nbsp;<code>ranger</code>, <code>randomForestSRC</code>, <code>CSC</code>, <code>FGR</code> and <code>prodlim</code>), and voipred then asks you to install it. Checked in the tests against each package’s own predictions:</p>
 <ul>
 <li>
-<p>binary: <code>glm</code> (logit, probit, cloglog), <code>logistf</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code>, <code>earth</code>, <code>rpart</code>, <code>partykit::ctree</code>, <code>randomForest</code>, <code>ranger</code> (<code>probability = TRUE</code>), <code>gbm</code>, <code>xgboost</code>, <code>lightgbm</code>, <code>catboost</code>, <code>glmnet</code>, <code>cv.glmnet</code>, <code><a href="https://rdrr.io/pkg/e1071/man/svm.html">e1071::svm</a></code> (<code>probability = TRUE</code>), <code><a href="https://rdrr.io/pkg/e1071/man/naiveBayes.html">e1071::naiveBayes</a></code>, <code>naivebayes</code>, <code>nnet</code>, <code><a href="https://rdrr.io/pkg/MASS/man/lda.html">MASS::lda</a></code>, <code><a href="https://rdrr.io/pkg/MASS/man/qda.html">MASS::qda</a></code>, <code>kknn</code>, and bayespred <code>bpmfit</code> and <code>bpm</code> (posterior mean of risk);</p>
+<p>binary: <code>glm</code> (logit, probit, cloglog), <code>logistf</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code>, <code>earth</code>, <code>rpart</code>, <code><a href="https://rdrr.io/pkg/partykit/man/ctree.html">partykit::ctree</a></code>, <code>randomForest</code>, <code>ranger</code> (<code>probability = TRUE</code>), <code>gbm</code>, <code>xgboost</code>, <code>lightgbm</code>, <code>catboost</code>, <code>glmnet</code>, <code>cv.glmnet</code>, <code><a href="https://rdrr.io/pkg/e1071/man/svm.html">e1071::svm</a></code> (<code>probability = TRUE</code>), <code><a href="https://rdrr.io/pkg/e1071/man/naiveBayes.html">e1071::naiveBayes</a></code>, <code>naivebayes</code>, <code>nnet</code>, <code><a href="https://rdrr.io/pkg/MASS/man/lda.html">MASS::lda</a></code>, <code><a href="https://rdrr.io/pkg/MASS/man/qda.html">MASS::qda</a></code>, <code>kknn</code>, and bayespred <code>bpmfit</code> and <code>bpm</code> (posterior mean of risk);</p>
 </li>
 <li>
-<p>survival: <code>coxph</code>, <code><a href="https://rdrr.io/pkg/rms/man/cph.html">rms::cph</a></code>, <code>survreg</code>, <code><a href="https://rdrr.io/pkg/rms/man/psm.html">rms::psm</a></code>, <code>flexsurvreg</code>, <code>flexsurvspline</code>, <code>rstpm2::stpm2</code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code> with <code>cox.ph()</code>, <code>ranger</code>, <code>randomForestSRC</code>, <code>aorsf</code>, <code>partykit::ctree</code>, <code>prodlim</code>, and bayespred.dev Bayesian Cox and parametric survival models (posterior mean of risk);</p>
+<p>survival: <code>coxph</code>, <code><a href="https://rdrr.io/pkg/rms/man/cph.html">rms::cph</a></code>, <code>survreg</code>, <code><a href="https://rdrr.io/pkg/rms/man/psm.html">rms::psm</a></code>, <code>flexsurvreg</code>, <code>flexsurvspline</code>, <code><a href="https://rdrr.io/pkg/rstpm2/man/gsm.html">rstpm2::stpm2</a></code>, <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam</a></code> with <code>cox.ph()</code>, <code>ranger</code>, <code>randomForestSRC</code>, <code>aorsf</code>, <code><a href="https://rdrr.io/pkg/partykit/man/ctree.html">partykit::ctree</a></code>, <code>prodlim</code>, and bayespred.dev Bayesian Cox and parametric survival models (posterior mean of risk);</p>
 </li>
 <li>
 <p>competing risks: <code><a href="https://rdrr.io/pkg/riskRegression/man/CSC.html">riskRegression::CSC</a></code>, <code><a href="https://rdrr.io/pkg/riskRegression/man/FGR.html">riskRegression::FGR</a></code> (fitted for the requested cause), <code><a href="https://rdrr.io/pkg/cmprsk/man/crr.html">cmprsk::crr</a></code>, competing-risks <code>randomForestSRC</code>, and survival’s multi-state <code>coxph</code>.</p>
@@ -744,10 +777,10 @@ Number of draws for <code>interval</code>. Default 1000.
 <p><code>models</code> (the labels of the models), <code>call</code> and <code>prior</code>;</p>
 </li>
 <li>
-<p><code>prior_shapes</code> (binary outcome): the shapes <span class="math inline">\((a, b)\)</span> of the Beta priors used at each threshold, for the sensitivity and specificity (<code>se_a</code>, <code>se_b</code>, <code>sp_a</code>, <code>sp_b</code>) and the prevalence (<code>prev_a</code>, <code>prev_b</code>): the same at every threshold, except for <code><a href="../man/nb_informative.html">nb_informative()</a></code>;</p>
+<p><code>prior_shapes</code> (binary outcome): the shapes <span class="math inline">\((a, b)\)</span> of the Beta priors used at each threshold, for the sensitivity and specificity (<code>se_a</code>, <code>se_b</code>, <code>sp_a</code>, <code>sp_b</code>) and the prevalence (<code>prev_a</code>, <code>prev_b</code>; <code>NA</code> with a known <code>prevalence</code>): the same at every threshold, except for <code><a href="../man/nb_informative.html">nb_informative()</a></code>;</p>
 </li>
 <li>
-<p><code>outcome</code>: the outcome type (<code>“binary”</code>, <code>“survival”</code> or <code>“competing”</code>), the number of patients <code>n</code>, the <code>prevalence</code> (binary: the posterior mean event rate; survival: the estimated risk of the event, or of <code>cause</code>, by the horizon), <code>events</code> (binary), <code>event_level</code> (binary, when the outcome is a factor: the level counted as the event), and for survival outcomes <code>horizon</code>, <code>cause</code> and <code>censoring</code> (<code>“km”</code> or <code>“cipcw”</code>);</p>
+<p><code>outcome</code>: the outcome type (<code>“binary”</code>, <code>“survival”</code> or <code>“competing”</code>), the number of patients <code>n</code>, the <code>prevalence</code> (binary: the posterior mean event rate; survival: the estimated risk of the event, or of <code>cause</code>, by the horizon), <code>known_prevalence</code> (only with <code>prevalence</code>), <code>events</code> (binary), <code>event_level</code> (binary, when the outcome is a factor: the level counted as the event), and for survival outcomes <code>horizon</code>, <code>cause</code> and <code>censoring</code> (<code>“km”</code> or <code>“cipcw”</code>);</p>
 </li>
 <li>
 <p><code>risk</code>: the predicted risks, a matrix with one row per row of <code>data</code> and one column per model (named by its label);</p>
@@ -981,7 +1014,23 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
       0.05     p 0.004862 -0.02910       0 0.004862         0.6453
       0.10     p 0.003272 -0.08627       0 0.003272         0.8059</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Survival: death by 5 years (Rotterdam breast cancer data)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># A case-control study: 100 patients who died and 100 who survived, from a</span></span>
+<span><span class="co"># population in which 7% die</span></span>
+<span><span class="va">died</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">df_val_binary</span><span class="op">$</span><span class="va">day30</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">]</span></span>
+<span><span class="va">survived</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">df_val_binary</span><span class="op">$</span><span class="va">day30</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">]</span></span>
+<span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_binary</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">died</span>, <span class="va">survived</span><span class="op">)</span>, <span class="op">]</span>,</span>
+<span>       predicted_risk <span class="op">=</span> <span class="st">"p"</span>,</span>
+<span>       outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
+<span>       thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.1</span><span class="op">)</span>,</span>
+<span>       prevalence <span class="op">=</span> <span class="fl">0.07</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Net benefit of p: binary, n = 200, 100 events (50.0% of the sample), known prevalence 7%, prior improper Beta(0, 0)
+
+ threshold model NB_model   NB_all NB_none delta_NB net_FP_avoided
+      0.05     p  0.01792  0.02105       0 -0.00313        -0.0595
+      0.10     p  0.01157 -0.03333       0  0.01157         0.4041</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Survival: death by 5 years (Rotterdam breast cancer data)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
 <span><span class="va">rott</span> <span class="op">&lt;-</span> <span class="va">rotterdam</span></span>
 <span><span class="va">rott</span><span class="op">$</span><span class="va">years</span> <span class="op">&lt;-</span> <span class="va">rott</span><span class="op">$</span><span class="va">dtime</span> <span class="op">/</span> <span class="fl">365.25</span></span>
@@ -1005,7 +1054,7 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2    p5   0.0341 0.3481       0  -0.3140         -1.256
        0.3    p5   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Optionally, the model instead of the risks: by default, or with your own</span></span>
 <span><span class="co"># prediction function (here the same risks as above)</span></span>
 <span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">cox</span>,</span>
@@ -1020,7 +1069,7 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2   cox   0.0341 0.3481       0  -0.3140         -1.256
        0.3   cox   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">cox</span>,</span>
 <span>       outcome <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span><span class="op">)</span>,</span>
 <span>       horizon <span class="op">=</span> <span class="fl">5</span>,</span>
@@ -1035,7 +1084,7 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2   cox   0.0341 0.3481       0  -0.3140         -1.256
        0.3   cox   0.0158 0.2550       0  -0.2392         -0.558</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># The same with conditional IPCW: censoring depends on age, nodes and grade</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># The same with conditional IPCW: censoring depends on age, nodes and grade</span></span>
 <span><span class="co"># (a Cox model of the censoring times, fitted by voipred)</span></span>
 <span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>
 <span>       predicted_risk <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">$</span><span class="va">p5</span>,</span>
@@ -1051,7 +1100,7 @@ Largest delta_NB: Full 0.00791 at 0.02; Age only none (never better than both de
        0.2    p5   0.0340 0.3482       0  -0.3142         -1.257
        0.3    p5   0.0159 0.2550       0  -0.2391         -0.558</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># or your own censoring model, fitted to the validation data</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># or your own censoring model, fitted to the validation data</span></span>
 <span><span class="va">cens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/coxph.html">coxph</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">death</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="op">~</span> <span class="va">age</span> <span class="op">+</span> <span class="va">nodes</span> <span class="op">+</span> <span class="va">grade</span>,</span>
 <span>              data <span class="op">=</span> <span class="va">df_val_survival</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df_val_survival</span>,</span>

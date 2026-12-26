@@ -715,12 +715,14 @@ For <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a
       0.09 0.0000000   Inf
       0.10 0.0000000   Inf
 # 20 more thresholds; use summary() or as.data.frame()
-# From the same draws: P(useful) in $p_useful, P(best) in $p_best</code></pre>
+# From the same draws: P(useful) in $p_useful, P(best) in $p_best
+# The 0 at 0.05-0.30 comes from too few patients, not from certainty (see ?evpi)</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 EVPI &gt; 0 at 0.01-0.04; largest 0.0009783 at 0.01
+The 0 at 0.05-0.30 comes from too few patients, not from certainty (see ?evpi)
 
  threshold      EVPI rEVPI
       0.01 0.0009783   Inf
@@ -790,6 +792,7 @@ Most likely best: Full 0.01-0.03, Age only 0.04-0.30
 Before the future study (as for EVPI): prior improper Beta(0, 0), updated with the validation data (n = 500)
 Future study: 500, 1,000 or 2,000 more patients, drawn from that distribution; then the prior is updated with the validation data and the future study together
 EVPI is largest at threshold 0.01: EVSI is 53%, 66%, 83% of it with 500, 1,000, 2,000 more patients
+The 0 at 0.05-0.30 comes from too few patients, not from certainty (see ?evpi)
 
  threshold future_n       EVSI      EVPI EVSI_share
       0.01      500  0.0005140 0.0009783        53%

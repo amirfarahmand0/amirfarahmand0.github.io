@@ -1670,6 +1670,11 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span></span>
 <span><span class="va">e_age</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res_age</span>, n_sim <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Subgroup "65 and over": EVPI is 0 at thresholds 0.01, 0.02 only</span></span>
+<span><span class="co">#&gt; because no patient with the event has a risk below the threshold. These zeros</span></span>
+<span><span class="co">#&gt; do not mean that no more data are needed, and P(useful) and P(best) are too</span></span>
+<span><span class="co">#&gt; certain there. A weak prior avoids this, e.g. `prior = nb_uniform()` in</span></span>
+<span><span class="co">#&gt; nb_val().</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">e_age</span>, subgroups <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>

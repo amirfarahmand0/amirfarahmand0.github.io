@@ -1147,7 +1147,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>Look at the lowest thresholds in the small sample. Without a prior, EVPI is exactly 0 there. At these thresholds the model treats every patient who died, so the observed sensitivity is 100%. With no prior, voipred then takes the sensitivity to be 100% in every draw, the model can never do worse than “Treat All”, and there seems to be nothing left to learn.</p>
+<p>Look at the lowest thresholds in the small sample. Without a prior, EVPI is exactly 0 there. At these thresholds the model treats every patient who died, so the observed sensitivity is 100%. With no prior, voipred then takes the sensitivity to be 100% in every draw, the model can never do worse than “Treat All”, and there seems to be nothing left to learn. <code><a href="../man/evpi.html">evpi()</a></code> gives a warning about such zeros, which we turned off in the code above.</p>
 <p>That is too confident for a sample with 9 deaths. A weak prior admits that the true sensitivity could be a little below 100%, and EVPI becomes positive. With 500 patients the same thing happens, but the effect is much smaller.</p>
 </section><section id="prior-knowledge-of-the-prevalence" class="level2" data-number="5"><h2 data-number="5" class="anchored" data-anchor-id="prior-knowledge-of-the-prevalence">
 <span class="header-section-number">5</span> Prior knowledge of the prevalence</h2>

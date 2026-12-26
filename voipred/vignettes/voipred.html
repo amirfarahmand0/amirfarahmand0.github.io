@@ -507,7 +507,7 @@ div.csl-indent {
 <span class="header-section-number">1</span> Installation</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pak/man/pak.html">pak</a></span><span class="op">(</span><span class="st">"amirfarahmand0/voipred"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu">pak</span><span class="op">(</span><span class="st">"amirfarahmand0/voipred"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>voipred contains C++ code, so R needs a compiler to install it. On Windows that is Rtools, on macOS the Xcode command line tools. Install or update the package in a fresh R session, because R cannot replace a package that is loaded.</p>
 </section><section id="what-you-need" class="level2" data-number="2"><h2 data-number="2" class="anchored" data-anchor-id="what-you-need">
@@ -1073,6 +1073,10 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res</span>, n_sim <span class="op">=</span> <span class="fl">5000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: EVPI is 0 at thresholds 0.01, 0.02 only because no patient with the</span></span>
+<span><span class="co">#&gt; event has a risk below the threshold. These zeros do not mean that no more data</span></span>
+<span><span class="co">#&gt; are needed, and P(useful) and P(best) are too certain there. A weak prior</span></span>
+<span><span class="co">#&gt; avoids this, e.g. `prior = nb_uniform()` in nb_val().</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">res</span>, evpi <span class="op">=</span> <span class="va">e</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1081,7 +1085,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>The lower panel shows the expected value of perfect information (EVPI). It peaks at a threshold of 6%, where the two models are hard to tell apart. There, the uncertainty is expected to cost about 219 net true positives per 100,000 patients. <a href="../vignettes/value-of-information.html">Value of information</a> explains this number from the ground up.</p>
+<p>The lower panel shows the expected value of perfect information (EVPI). It peaks at a threshold of 6%, where the two models are hard to tell apart. There, the uncertainty is expected to cost about 219 net true positives per 100,000 patients. <a href="../vignettes/value-of-information.html">Value of information</a> explains this number from the ground up, and also the warning about the zeros at the lowest thresholds.</p>
 </section><section id="the-functions" class="level2" data-number="6"><h2 data-number="6" class="anchored" data-anchor-id="the-functions">
 <span class="header-section-number">6</span> The functions</h2>
 <table class="caption-top table">

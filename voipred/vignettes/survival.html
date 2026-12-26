@@ -1121,6 +1121,10 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">30</span><span class="op">)</span></span>
 <span><span class="va">e_s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res_s</span>, n_sim <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: EVPI is 0 at thresholds 0.08, 0.09, 0.1 only because no patient with</span></span>
+<span><span class="co">#&gt; the event has a risk below the threshold. These zeros do not mean that no more</span></span>
+<span><span class="co">#&gt; data are needed, and P(useful) and P(best) are too certain there. Treat them as</span></span>
+<span><span class="co">#&gt; unknown.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">res_s</span>, evpi <span class="op">=</span> <span class="va">e_s</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1130,10 +1134,12 @@ div.csl-indent {
 </div>
 </div>
 <p>EVPI is positive at most thresholds, because the data cannot tell the two models apart. Its largest value is 0.0026, at a threshold of 46%. That is small next to the gain of either model over the default strategies, which reaches 0.093.</p>
+<p>The zeros in the warning come from too few patients, not from certainty (see <a href="../vignettes/value-of-information.html#sec-zero">Value of information</a>).</p>
 <p>Prior information is not available for survival outcomes. Credible intervals are, with <code>interval</code>, as for a binary outcome.</p>
 </section><section id="competing-risks" class="level2" data-number="5"><h2 data-number="5" class="anchored" data-anchor-id="competing-risks">
 <span class="header-section-number">5</span> Competing risks</h2>
-<p>With competing events, the status is a factor whose first level means censored. The <code>cause</code> argument names the event of interest. Below we look at the risk of recurrence within 5 years, with death before recurrence as the competing event. The model is a cause-specific Cox model.</p>
+<p>With competing events, the status is a factor whose first level means censored. The <code>cause</code> argument names the event of interest. Below we look at the risk of recurrence within 5 years, with death before recurrence as the competing event. The model is a cause-specific Cox model from the riskRegression package.</p>
+<p>voipred works without riskRegression. It is needed to predict from some models, such as this one or a random survival forest. When your model needs it and it is not installed, voipred tells you so.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">add_cr</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">d</span><span class="op">$</span><span class="va">cr_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">recur</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">d</span><span class="op">$</span><span class="va">rtime</span>, <span class="va">d</span><span class="op">$</span><span class="va">dtime</span><span class="op">)</span> <span class="op">/</span> <span class="fl">365.25</span></span>

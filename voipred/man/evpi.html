@@ -488,6 +488,7 @@ window.Quarto = {
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
+  <li><a href="#when-evpi-is-falsely-0" id="toc-when-evpi-is-falsely-0" class="nav-link" data-scroll-target="#when-evpi-is-falsely-0">When EVPI is falsely 0</a></li>
   <li><a href="#subgroups" id="toc-subgroups" class="nav-link" data-scroll-target="#subgroups">Subgroups</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">See Also</a></li>
@@ -545,7 +546,7 @@ Optional names of the models, one per model, in order; default: the models’ la
 <p style="text-align: center;">
 </p>
 <p><span class="math inline">\(EVPI = ENB_{perfect} - ENB_{current}.\)</span></p>
-<p>EVPI is in net benefit units (net true positives per patient); it is 0 when the best strategy is certain. It is never negative: both terms are means over the same draws.</p>
+<p>EVPI is in net benefit units (net true positives per patient); it is 0 when the best strategy is certain (see "When EVPI is falsely 0" for small samples). It is never negative: both terms are means over the same draws.</p>
 <p>The <strong>relative EVPI</strong> compares the gain from perfect information with the gain from using the model(s), both relative to the best default strategy:</p>
 <p style="text-align: center;">
 </p>
@@ -580,7 +581,10 @@ Optional names of the models, one per model, in order; default: the models’ la
 <p><code>models</code>, <code>outcome</code>, <code>censoring</code>, <code>prior</code>, <code>draws</code> (<code>“posterior”</code> or <code>“Bayesian bootstrap”</code>), <code>n_sim</code>, <code>n</code> (the number of patients; with case weights, their sum), <code>case_weights</code> (whether the result of <code><a href="../man/nb_val.html">nb_val()</a></code> had case weights) and <code>call</code>;</p>
 </li>
 <li>
-<p><code>subgroups</code> (for a result of <code><a href="../man/nb_val.html">nb_val()</a></code> with <code>subgroup</code>): see "Subgroups".</p>
+<p><code>subgroups</code> (for a result of <code><a href="../man/nb_val.html">nb_val()</a></code> with <code>subgroup</code>): see "Subgroups";</p>
+</li>
+<li>
+<p><code>false_zero</code> (only when there are any): a data frame with the thresholds where EVPI is falsely 0 and the reason.</p>
 </li>
 </ul>
 <p>The result and its parts have <code><a href="https://rdrr.io/r/base/print.html">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> methods (<code>summary.voipred_voi()</code>, <code>plot.voipred_evpi()</code>, <code>plot.voipred_p_useful()</code>, <code>plot.voipred_p_best()</code>); <code>plot(e, type = “p_useful”)</code> and <code>plot(e, type = “p_best”)</code> draw P(useful) and P(best). EVPI can also be drawn under the decision curve with <code style="white-space: pre;">plot(&lt;nb_val result&gt;, evpi = )</code>.</p>
@@ -594,7 +598,9 @@ Optional names of the models, one per model, in order; default: the models’ la
 <p>survival and competing-risks outcomes, and binary outcomes with case weights (improper prior): the Bayesian bootstrap. Each draw gives the patients Dirichlet(1, …, 1) weights (times the case weights) and recomputes the net benefit with the same estimator as <code><a href="../man/nb_val.html">nb_val()</a></code>. With cIPCW (<code>cipcw</code>), the censoring model is refitted in every draw and the censoring weights recomputed from it (see <code><a href="../man/cipcw_control.html">cipcw_control()</a></code>).</p>
 </li>
 </ul>
-<p>The predicted risks are kept fixed in every draw. The expected net benefits are the means of the draws.</p>
+<p>The predicted risks are kept fixed in every draw. The expected net benefits are the means of the draws. With a known <code>prevalence</code> (<code><a href="../man/nb_val.html">nb_val()</a></code>, for case-control data) the prevalence is also the same in every draw.</p>
+</section><section id="when-evpi-is-falsely-0" class="level3"><h3 class="anchored" data-anchor-id="when-evpi-is-falsely-0">When EVPI is falsely 0</h3>
+<p>In a small sample EVPI can be exactly 0 at a very low or very high threshold although the best strategy is not certain. Suppose no patient with the event has a risk below the threshold. The sensitivity is then 1 in every draw, because neither the default prior nor the Bayesian bootstrap gives any probability to patients who were not seen, and the model beats treating everyone every time. <code><a href="../man/evpi.html">evpi()</a></code> and <code><a href="../man/evsi.html">evsi()</a></code> check each threshold where EVPI is 0 and give a warning when a few such patients, no more than chance could have kept out of the sample, would have been enough to change the best strategy. <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> and <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> repeat it. P(useful) and P(best) are too certain at these thresholds as well. For a binary outcome a weak prior such as <code><a href="../man/nb_priors.html">nb_uniform()</a></code> avoids the problem. Otherwise treat the EVPI there as unknown.</p>
 </section><section id="subgroups" class="level3"><h3 class="anchored" data-anchor-id="subgroups">Subgroups</h3>
 <p>For a result of <code><a href="../man/nb_val.html">nb_val()</a></code> with <code>subgroup</code>, EVPI (with P(useful) and P(best)) and EVSI are also computed within each subgroup, each from its own patients and its own draws (for EVSI, a future study of patients of that subgroup), to inform further validation in specific subgroups. The result then has <code>subgroups</code>, a list with <code>variable</code> (the name of the subgroup variable) and <code>results</code> (a complete result for each subgroup, named by subgroup, on which every method works, e.g. <code>plot(e$subgroups$results[[“female”]], type = “p_best”)</code>). <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> reports each subgroup, <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> has all of them in one table (columns <code>subgroup</code>, <code>“All”</code> for the whole sample, and <code>n</code>), and <code>plot(subgroups = TRUE)</code> draws them together. With cIPCW, the censoring model is refitted on the whole sample in every draw, as for the subgroups’ estimates.</p>
 </section><section id="references" class="level3"><h3 class="anchored" data-anchor-id="references">References</h3>
@@ -635,12 +641,14 @@ Optional names of the models, one per model, in order; default: the models’ la
       0.09 0.0000000   Inf
       0.10 0.0000000   Inf
 # 20 more thresholds; use summary() or as.data.frame()
-# From the same draws: P(useful) in $p_useful, P(best) in $p_best</code></pre>
+# From the same draws: P(useful) in $p_useful, P(best) in $p_best
+# The 0 at 0.05-0.30 comes from too few patients, not from certainty (see ?evpi)</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 8 events (1.6%), prior improper Beta(0, 0), 1000 posterior draws
 EVPI &gt; 0 at 0.01-0.04; largest 0.0009783 at 0.01
+The 0 at 0.05-0.30 comes from too few patients, not from certainty (see ?evpi)
 
  threshold      EVPI rEVPI
       0.01 0.0009783   Inf

@@ -1760,6 +1760,7 @@ Net benefit
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span>, thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span><span class="op">)</span>, per <span class="op">=</span> <span class="fl">100000</span>, unit <span class="op">=</span> <span class="st">"fp_avoided"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 26 events (5.2%), prior improper Beta(0, 0), 5000 posterior draws, per 100,000 patients, in net false positives avoided</span></span>
 <span><span class="co">#&gt; EVPI &gt; 0 at 0.03-0.30; largest 4,858 at 0.04</span></span>
+<span><span class="co">#&gt; The 0 at 0.01-0.02 comes from too few patients, not from certainty (see ?evpi)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  threshold EVPI rEVPI</span></span>
 <span><span class="co">#&gt;       0.05 3983 1.101</span></span>
@@ -1832,13 +1833,20 @@ Net benefit
 <td>Use false positives when the usual practice is to treat everyone</td>
 </tr>
 <tr class="odd">
+<td>Known prevalence</td>
+<td>
+<code>prevalence</code> in <code><a href="../man/nb_val.html">nb_val()</a></code>
+</td>
+<td>For case-control data with a binary outcome</td>
+</tr>
+<tr class="even">
 <td>Case weights</td>
 <td>
 <code>weights</code> in <code><a href="../man/nb_val.html">nb_val()</a></code>
 </td>
-<td>For samples that do not represent the target population, such as case-control samples</td>
+<td>For other samples that do not represent the target population</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Smoothing</td>
 <td>
 <code>smooth</code> in <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code>

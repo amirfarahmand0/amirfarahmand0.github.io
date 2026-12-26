@@ -488,7 +488,8 @@ div.csl-indent {
   <li><a href="#pbest" id="toc-pbest" class="nav-link" data-scroll-target="#pbest"><span class="header-section-number">6</span> P(best)</a></li>
   <li><a href="#evsi-the-value-of-a-further-study" id="toc-evsi-the-value-of-a-further-study" class="nav-link" data-scroll-target="#evsi-the-value-of-a-further-study"><span class="header-section-number">7</span> EVSI, the value of a further study</a></li>
   <li><a href="#everything-in-one-figure" id="toc-everything-in-one-figure" class="nav-link" data-scroll-target="#everything-in-one-figure"><span class="header-section-number">8</span> Everything in one figure</a></li>
-  <li><a href="#sec-ends" id="toc-sec-ends" class="nav-link" data-scroll-target="#sec-ends"><span class="header-section-number">9</span> A caution about the ends of the curve</a></li>
+  <li><a href="#sec-zero" id="toc-sec-zero" class="nav-link" data-scroll-target="#sec-zero"><span class="header-section-number">9</span> When EVPI is 0 because of too few patients</a></li>
+  <li><a href="#sec-ends" id="toc-sec-ends" class="nav-link" data-scroll-target="#sec-ends"><span class="header-section-number">10</span> A caution about the ends of the curve</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
@@ -1066,9 +1067,14 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res</span>, n_sim <span class="op">=</span> <span class="fl">5000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: EVPI is 0 at thresholds 0.01, 0.02 only because no patient with the</span></span>
+<span><span class="co">#&gt; event has a risk below the threshold. These zeros do not mean that no more data</span></span>
+<span><span class="co">#&gt; are needed, and P(useful) and P(best) are too certain there. A weak prior</span></span>
+<span><span class="co">#&gt; avoids this, e.g. `prior = nb_uniform()` in nb_val().</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">e</span>, thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; EVPI: Full, Age only, Treat All, Treat None; binary, n = 500, 26 events (5.2%), prior improper Beta(0, 0), 5000 posterior draws</span></span>
 <span><span class="co">#&gt; EVPI &gt; 0 at 0.03-0.30; largest 0.002193 at 0.06</span></span>
+<span><span class="co">#&gt; The 0 at 0.01-0.02 comes from too few patients, not from certainty (see ?evpi)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  threshold     EVPI rEVPI</span></span>
 <span><span class="co">#&gt;       0.02 0.000000 1.000</span></span>
@@ -1571,7 +1577,7 @@ div.csl-indent {
 </div>
 </div>
 <p>At 6% the uncertainty costs about 219 net true positives per 100,000 patients. Whether that justifies a new study depends on how many patients the decision affects and on what the study would cost.</p>
-<p>At 2% EVPI is 0. The full model treated all 26 patients who died at that threshold, and with the default settings it then cannot lose to “Treat All” in any draw. Zeros at the ends of the threshold range deserve some caution (see <a href="#sec-ends" class="quarto-xref">Section&nbsp;9</a>).</p>
+<p>The warning is about the two lowest thresholds, where EVPI is 0. There we simply have too few patients, and <a href="#sec-zero" class="quarto-xref">Section&nbsp;9</a> explains what to do.</p>
 <section id="relative-evpi" class="level3" data-number="4.1"><h3 data-number="4.1" class="anchored" data-anchor-id="relative-evpi">
 <span class="header-section-number">4.1</span> Relative EVPI</h3>
 <p>The column <code>rEVPI</code> puts EVPI next to what you already gain. At 6% it is 1.11. The best strategy gains about 2,030 net true positives per 100,000 patients over the default strategies, and perfect information would add 11% to that. A value of 1 means there is nothing to add.</p>
@@ -2123,6 +2129,10 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span></span>
 <span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evsi.html">evsi</a></span><span class="op">(</span><span class="va">res</span>, future_n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">250</span>, <span class="fl">500</span>, <span class="fl">1000</span>, <span class="fl">2000</span>, <span class="fl">4000</span><span class="op">)</span>, n_sim <span class="op">=</span> <span class="fl">2000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: EVPI and EVSI are 0 at thresholds 0.01, 0.02 only because no patient</span></span>
+<span><span class="co">#&gt; with the event has a risk below the threshold. These zeros do not mean that no</span></span>
+<span><span class="co">#&gt; more data are needed, and P(useful) and P(best) are too certain there. A weak</span></span>
+<span><span class="co">#&gt; prior avoids this, e.g. `prior = nb_uniform()` in nb_val().</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">o</span>, thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.06</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -2652,8 +2662,515 @@ div.csl-indent {
 </div>
 </div>
 </div>
-</section><section id="sec-ends" class="level2" data-number="9"><h2 data-number="9" class="anchored" data-anchor-id="sec-ends">
-<span class="header-section-number">9</span> A caution about the ends of the curve</h2>
+</section><section id="sec-zero" class="level2" data-number="9"><h2 data-number="9" class="anchored" data-anchor-id="sec-zero">
+<span class="header-section-number">9</span> When EVPI is 0 because of too few patients</h2>
+<p>EVPI is 0 when the same strategy wins in every draw. In a large sample that is good news. In a small sample it can also happen because a certain kind of patient is missing from the data.</p>
+<p>At a threshold of 2%, all 26 patients who died have a predicted risk above the threshold. The full model misses none of them, so in every draw it finds every death and it can never lose to “Treat All”. But 26 deaths are few. A larger sample could well contain a patient who died despite a risk below 2%.</p>
+<p><code><a href="../man/evpi.html">evpi()</a></code> and <code><a href="../man/evsi.html">evsi()</a></code> give a warning when a zero could come from such a gap in the data. Do not read it as “no more data needed”. P(useful) and P(best) are too certain at these thresholds as well.</p>
+<p>A weak prior solves the problem, because it leaves some room for the patients we did not see.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">res_uniform</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/nb_val.html">nb_val</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">val</span>,</span>
+<span>                      predicted_risk <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Full <span class="op">=</span> <span class="st">"p_full"</span>, `Age only` <span class="op">=</span> <span class="st">"p_age"</span><span class="op">)</span>,</span>
+<span>                      outcome <span class="op">=</span> <span class="st">"day30"</span>,</span>
+<span>                      thresholds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.30</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>                      prior <span class="op">=</span> <span class="fu"><a href="../man/nb_priors.html">nb_uniform</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
+<span><span class="va">e_uniform</span> <span class="op">&lt;-</span> <span class="fu"><a href="../man/evpi.html">evpi</a></span><span class="op">(</span><span class="va">res_uniform</span>, n_sim <span class="op">=</span> <span class="fl">5000</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>threshold <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.02</span><span class="op">)</span>,</span>
+<span>           default <span class="op">=</span> <span class="fl">1e5</span> <span class="op">*</span> <span class="va">e</span><span class="op">$</span><span class="va">estimates</span><span class="op">$</span><span class="va">EVPI</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
+<span>           uniform <span class="op">=</span> <span class="fl">1e5</span> <span class="op">*</span> <span class="va">e_uniform</span><span class="op">$</span><span class="va">estimates</span><span class="op">$</span><span class="va">EVPI</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/gt/man/gt.html">gt</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/gt/man/fmt_number.html">fmt_number</a></span><span class="op">(</span>columns <span class="op">=</span> <span class="op">-</span><span class="va">threshold</span>, decimals <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/gt/man/tab_spanner.html">tab_spanner</a></span><span class="op">(</span><span class="st">"EVPI per 100,000 patients"</span>, columns <span class="op">=</span> <span class="op">-</span><span class="va">threshold</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/gt/man/cols_label.html">cols_label</a></span><span class="op">(</span>default <span class="op">=</span> <span class="st">"Default prior"</span>, uniform <span class="op">=</span> <span class="st">"Uniform prior"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="vxkmeerksa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vxkmeerksa table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#vxkmeerksa thead, #vxkmeerksa tbody, #vxkmeerksa tfoot, #vxkmeerksa tr, #vxkmeerksa td, #vxkmeerksa th {
+  border-style: none;
+}
+
+#vxkmeerksa p {
+  margin: 0;
+  padding: 0;
+}
+
+#vxkmeerksa .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#vxkmeerksa .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#vxkmeerksa .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#vxkmeerksa .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#vxkmeerksa .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#vxkmeerksa .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#vxkmeerksa .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#vxkmeerksa .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#vxkmeerksa .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#vxkmeerksa .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#vxkmeerksa .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#vxkmeerksa .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#vxkmeerksa .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#vxkmeerksa .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#vxkmeerksa .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vxkmeerksa .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#vxkmeerksa .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#vxkmeerksa .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#vxkmeerksa .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vxkmeerksa .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#vxkmeerksa .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vxkmeerksa .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#vxkmeerksa .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vxkmeerksa .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#vxkmeerksa .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#vxkmeerksa .gt_left {
+  text-align: left;
+}
+
+#vxkmeerksa .gt_center {
+  text-align: center;
+}
+
+#vxkmeerksa .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#vxkmeerksa .gt_font_normal {
+  font-weight: normal;
+}
+
+#vxkmeerksa .gt_font_bold {
+  font-weight: bold;
+}
+
+#vxkmeerksa .gt_font_italic {
+  font-style: italic;
+}
+
+#vxkmeerksa .gt_super {
+  font-size: 65%;
+}
+
+#vxkmeerksa .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#vxkmeerksa .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#vxkmeerksa .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#vxkmeerksa .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#vxkmeerksa .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#vxkmeerksa .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#vxkmeerksa .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#vxkmeerksa .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#vxkmeerksa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="threshold" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">threshold</th>
+<th colspan="2" id="EVPI-per-100,000-patients" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+EVPI per 100,000 patients
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="default" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Default prior</th>
+<th id="uniform" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Uniform prior</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_right" headers="threshold">0.01</td>
+<td class="gt_row gt_right" headers="default">0</td>
+<td class="gt_row gt_right" headers="uniform">37</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_right" headers="threshold">0.02</td>
+<td class="gt_row gt_right" headers="default">0</td>
+<td class="gt_row gt_right" headers="uniform">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>For survival outcomes and with case weights there is no prior to change. Treat EVPI as unknown at the thresholds in the warning.</p>
+</section><section id="sec-ends" class="level2" data-number="10"><h2 data-number="10" class="anchored" data-anchor-id="sec-ends">
+<span class="header-section-number">10</span> A caution about the ends of the curve</h2>
 <p>At very low or very high thresholds, almost all patients fall on one side of the threshold. The data then say little about the model, and EVPI and EVSI can behave oddly. For example, EVPI may not fall steadily as the sample grows <span class="citation" data-cites="sadatsafavi2023">(<a href="#ref-sadatsafavi2023" role="doc-biblioref">Sadatsafavi et al. 2023</a>)</span>. Read the results with care there. <a href="../vignettes/choosing-priors.html">Choosing a prior</a> shows how prior information can help.</p>
 </section><section id="references" class="level2 unnumbered">
 

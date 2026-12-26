@@ -488,6 +488,7 @@ window.Quarto = {
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
+  <li><a href="#when-evpi-is-falsely-0" id="toc-when-evpi-is-falsely-0" class="nav-link" data-scroll-target="#when-evpi-is-falsely-0">When EVPI is falsely 0</a></li>
   <li><a href="#subgroups" id="toc-subgroups" class="nav-link" data-scroll-target="#subgroups">Subgroups</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">See Also</a></li>
@@ -549,7 +550,7 @@ Optional names of the models, one per model, in order; default: the models’ la
 <p>For each of <code>n_sim</code> posterior draws (see "Uncertainty"), which define a "true" population with the true net benefit of every strategy, and for each <span class="math inline">\(N\)</span>, a future sample of <span class="math inline">\(N\)</span> patients is drawn from that population and combined with the current data, the strategy with the highest net benefit in the combined data is chosen, and its <em>true</em> net benefit recorded (Sadatsafavi et al.&nbsp;2025):</p>
 <ul>
 <li>
-<p>binary outcome: the conjugate algorithm. The future sample is simulated from the draw (events, and the patients treated among them, binomial / multinomial), and the strategy with the highest posterior mean net benefit after updating the posterior with it is chosen;</p>
+<p>binary outcome: the conjugate algorithm. The future sample is simulated from the draw (events, and the patients treated among them, binomial / multinomial; with a known <code>prevalence</code>, a case-control study with the same share of events as the validation data), and the strategy with the highest posterior mean net benefit after updating the posterior with it is chosen;</p>
 </li>
 <li>
 <p>survival and competing-risks outcomes (and case weights): the bootstrap algorithm. The draw’s Bayesian-bootstrap weights <span class="math inline">\(W\)</span> define the population; the future sample is <span class="math inline">\(N\)</span> patients drawn from it (multinomial counts with probabilities <span class="math inline">\(W\)</span>, a future patient being a current patient, with the same follow-up), pooled with the current sample, and the net benefit recomputed with the same estimator as <code><a href="../man/nb_val.html">nb_val()</a></code>. With cIPCW (<code>cipcw</code>) the censoring model is refitted in every draw and every pooled sample (see <code><a href="../man/cipcw_control.html">cipcw_control()</a></code>).</p>
@@ -568,7 +569,9 @@ Optional names of the models, one per model, in order; default: the models’ la
 <p>survival and competing-risks outcomes, and binary outcomes with case weights (improper prior): the Bayesian bootstrap. Each draw gives the patients Dirichlet(1, …, 1) weights (times the case weights) and recomputes the net benefit with the same estimator as <code><a href="../man/nb_val.html">nb_val()</a></code>. With cIPCW (<code>cipcw</code>), the censoring model is refitted in every draw and the censoring weights recomputed from it (see <code><a href="../man/cipcw_control.html">cipcw_control()</a></code>).</p>
 </li>
 </ul>
-<p>The predicted risks are kept fixed in every draw. The expected net benefits are the means of the draws.</p>
+<p>The predicted risks are kept fixed in every draw. The expected net benefits are the means of the draws. With a known <code>prevalence</code> (<code><a href="../man/nb_val.html">nb_val()</a></code>, for case-control data) the prevalence is also the same in every draw.</p>
+</section><section id="when-evpi-is-falsely-0" class="level3"><h3 class="anchored" data-anchor-id="when-evpi-is-falsely-0">When EVPI is falsely 0</h3>
+<p>In a small sample EVPI can be exactly 0 at a very low or very high threshold although the best strategy is not certain. Suppose no patient with the event has a risk below the threshold. The sensitivity is then 1 in every draw, because neither the default prior nor the Bayesian bootstrap gives any probability to patients who were not seen, and the model beats treating everyone every time. <code><a href="../man/evpi.html">evpi()</a></code> and <code><a href="../man/evsi.html">evsi()</a></code> check each threshold where EVPI is 0 and give a warning when a few such patients, no more than chance could have kept out of the sample, would have been enough to change the best strategy. <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> and <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> repeat it. P(useful) and P(best) are too certain at these thresholds as well. For a binary outcome a weak prior such as <code><a href="../man/nb_priors.html">nb_uniform()</a></code> avoids the problem. Otherwise treat the EVPI there as unknown.</p>
 </section><section id="subgroups" class="level3"><h3 class="anchored" data-anchor-id="subgroups">Subgroups</h3>
 <p>For a result of <code><a href="../man/nb_val.html">nb_val()</a></code> with <code>subgroup</code>, EVPI (with P(useful) and P(best)) and EVSI are also computed within each subgroup, each from its own patients and its own draws (for EVSI, a future study of patients of that subgroup), to inform further validation in specific subgroups. The result then has <code>subgroups</code>, a list with <code>variable</code> (the name of the subgroup variable) and <code>results</code> (a complete result for each subgroup, named by subgroup, on which every method works, e.g. <code>plot(e$subgroups$results[[“female”]], type = “p_best”)</code>). <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> reports each subgroup, <code><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame()</a></code> has all of them in one table (columns <code>subgroup</code>, <code>“All”</code> for the whole sample, and <code>n</code>), and <code>plot(subgroups = TRUE)</code> draws them together. With cIPCW, the censoring model is refitted on the whole sample in every draw, as for the subgroups’ estimates.</p>
 </section><section id="references" class="level3"><h3 class="anchored" data-anchor-id="references">References</h3>
@@ -608,7 +611,8 @@ Future study: 250, 500, 1,000 or 4,000 more patients, drawn from that distributi
       0.10      250 0.0000000 0.0000000
       0.10      500 0.0000000 0.0000000
       0.10    1,000 0.0000000 0.0000000
-      0.10    4,000 0.0000000 0.0000000</code></pre>
+      0.10    4,000 0.0000000 0.0000000
+# The 0 at 0.05-0.10 comes from too few patients, not from certainty (see ?evpi)</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">o</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -616,6 +620,7 @@ Future study: 250, 500, 1,000 or 4,000 more patients, drawn from that distributi
 Before the future study (as for EVPI): prior improper Beta(0, 0), updated with the validation data (n = 500)
 Future study: 250, 500, 1,000 or 4,000 more patients, drawn from that distribution; then the prior is updated with the validation data and the future study together
 EVPI is largest at threshold 0.02: EVSI is 6%, 15%, 44%, 83% of it with 250, 500, 1,000, 4,000 more patients
+The 0 at 0.05-0.10 comes from too few patients, not from certainty (see ?evpi)
 
  threshold future_n      EVSI      EVPI EVSI_share
       0.02      250 0.0000334 0.0005544         6%
